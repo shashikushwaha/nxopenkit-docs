@@ -73,7 +73,7 @@ conda activate nxopenkit
 pip install nxopenkit
 ```
 
-The package must be run with NX Open libraries available. For interactive NX setup, follow the [Quick Start guide](docs/Getting%20Started/quickstart.md).
+The package must be run with NX Open libraries available. For interactive NX setup, follow the [Quick Start guide](<Getting Started/quickstart.md>).
 
 ## Quick Start
 
@@ -112,19 +112,19 @@ print("Features:", len(Part.get_features()))
 
 The documentation is included in the repository under `docs/`.
 
-- [Installation](docs/Getting%20Started/installation.md)
-- [Quick Start](docs/Getting%20Started/quickstart.md)
-- [Working with Parts](docs/Getting%20Started/working_with_parts.md)
-- [Creating Geometry](docs/Getting%20Started/creating_geometry.md)
-- [Feature Builders Overview](docs/Getting%20Started/feature_builders_overview.md)
-- [Block Builder](docs/Getting%20Started/block_builder.md)
-- [Cylinder Builder](docs/Getting%20Started/cylinder_builder.md)
-- [Sphere Builder](docs/Getting%20Started/sphere_builder.md)
-- [Extrude Builder](docs/Getting%20Started/extrude_builder.md)
-- [Revolve Builder](docs/Getting%20Started/revolve_builder.md)
-- [Boolean Builder](docs/Getting%20Started/boolean_builder.md)
-- [Datum Builders](docs/Getting%20Started/datum_builder.md)
-- [Point Builder](docs/Getting%20Started/point_builder.md)
+- [Installation](<Getting Started/installation.md>)
+- [Quick Start](<Getting Started/quickstart.md>)
+- [Working with Parts](<Getting Started/working_with_parts.md>)
+- [Creating Geometry](<Getting Started/creating_geometry.md>)
+- [Feature Builders Overview](<Getting Started/feature_builders_overview.md>)
+- [Block Builder](<Getting Started/block_builder.md>)
+- [Cylinder Builder](<Getting Started/cylinder_builder.md>)
+- [Sphere Builder](<Getting Started/sphere_builder.md>)
+- [Extrude Builder](<Getting Started/extrude_builder.md>)
+- [Revolve Builder](<Getting Started/revolve_builder.md>)
+- [Boolean Builder](<Getting Started/boolean_builder.md>)
+- [Datum Builders](<Getting Started/datum_builder.md>)
+- [Point Builder](<Getting Started/point_builder.md>)
 
 ## Public API Examples
 

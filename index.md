@@ -83,6 +83,7 @@ print(part.name)
 
 ## Documentation
 
+Browse the [Doxygen API Reference](api/html/index.html).
 
 ```{toctree}
 :maxdepth: 2
