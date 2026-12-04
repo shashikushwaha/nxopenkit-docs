@@ -138,10 +138,10 @@ If the import succeeds, NX is using the configured Python environment correctly.
 Example:
 
 ```python
-from nxopenkit import Part, BlockBuilder, Point
+from nxopenkit import Part, BlockFeature, Point
 
 point1 = Point.create_from_coordinates(10, 50, 40)
-block_feat = BlockBuilder.create_by_origin_lengths(
+block_feat = BlockFeature.create_by_origin_lengths(
     point1, 
     10, 
     60, 
@@ -245,5 +245,5 @@ For most beginners, start with Interactive Mode while learning NXOpenKit, and us
 
 - [Working with Parts](working_with_parts.md)
 - [Creating Geometry](creating_geometry.md)
-- [Feature Builders Overview](feature_builders_overview.md)
-- [Block Builder](block_builder.md)
+- [Feature Overview](feature_overview.md)
+- [Block Feature](block_feature.md)

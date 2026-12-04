@@ -1,14 +1,14 @@
-# Cylinder Builder
+# Cylinder Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part. Name patterns such as `CYLINDER_ARC*` and `TARGET*` are illustrative. Replace them with names that exist in your NX part.
 
-`CylinderBuilder` creates cylindrical solid features in the active NX work part. It supports two construction methods:
+`CylinderFeature` creates cylindrical solid features in the active NX work part. It supports two construction methods:
 
 - Axis, origin, diameter, and height
 - Existing arc and height
 
 ```python
-from nxopenkit import CylinderBuilder
+from nxopenkit import CylinderFeature
 ```
 
 ## Create by Axis, Diameter, and Height
@@ -16,12 +16,12 @@ from nxopenkit import CylinderBuilder
 Use `create_by_axis_diameter_height()` when the cylinder axis is supplied by a point and a direction-like object.
 
 ```python
-from nxopenkit import CylinderBuilder, Point, Vector3d
+from nxopenkit import CylinderFeature, Point, Vector3d
 
 origin = Point.create_from_coordinates(0, 0, 0)
 axis = Vector3d(0, 0, 1)
 
-cylinder = CylinderBuilder.create_by_axis_diameter_height(
+cylinder = CylinderFeature.create_by_axis_diameter_height(
     origin_point=origin,
     vector=axis,
     diameter=50,
@@ -38,11 +38,11 @@ The vector does not need to be unit length. NX uses its direction. Valid axis ob
 Use `create_by_arc_height()` to construct a cylinder from an existing arc or circular curve:
 
 ```python
-from nxopenkit import CylinderBuilder, Part
+from nxopenkit import CylinderFeature, Part
 
 arc = Part.get_curves("CYLINDER_ARC*")[0]
 
-cylinder = CylinderBuilder.create_by_arc_height(
+cylinder = CylinderFeature.create_by_arc_height(
     arc=arc,
     height=100,
 )
@@ -50,7 +50,7 @@ cylinder = CylinderBuilder.create_by_arc_height(
 feature = cylinder.commit_feature()
 ```
 
-Height and diameter values must be positive. The builder validates height and diameter when the axis/diameter/height form is used.
+Height and diameter values must be positive. `CylinderFeature` validates height and diameter when the axis/diameter/height form is used.
 
 ## Parent Associativity
 
@@ -70,11 +70,11 @@ Use `boolean()` to combine the cylinder with existing bodies:
 ```python
 import NXOpen
 
-from nxopenkit import CylinderBuilder, Part
+from nxopenkit import CylinderFeature, Part
 
 target_body = Part.get_bodies("TARGET*")[0]
 
-cylinder = CylinderBuilder.create_by_axis_diameter_height(
+cylinder = CylinderFeature.create_by_axis_diameter_height(
     origin,
     axis,
     50,
@@ -100,13 +100,13 @@ Unite, Subtract, and Intersect require at least one target body.
 
 ## Fluent Usage
 
-Builder configuration methods return the same builder:
+Configuration methods return the same feature object:
 
 ```python
 import NXOpen
 
 feature = (
-    CylinderBuilder.create_by_axis_diameter_height(
+    CylinderFeature.create_by_axis_diameter_height(
         origin,
         axis,
         50,
@@ -131,6 +131,6 @@ The returned object is `NXOpen.Features.CylinderBuilder`.
 
 ## Next Steps
 
-- [Block Builder](block_builder.md)
-- [Sphere Builder](sphere_builder.md)
-- [Feature Builders Overview](feature_builders_overview.md)
+- [Block Feature](block_feature.md)
+- [Sphere Feature](sphere_feature.md)
+- [Feature Overview](feature_overview.md)

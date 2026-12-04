@@ -1,11 +1,11 @@
-# Revolve Builder
+# Revolve Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part. Profile and axis names such as `PROFILE*` and `REVOLVE_AXIS*` are examples; replace them with objects in your model.
 
-`RevolveBuilder` creates a feature by revolving one or more profile curves around an axis.
+`RevolveFeature` creates a feature by revolving one or more profile curves around an axis.
 
 ```python
-from nxopenkit import RevolveBuilder
+from nxopenkit import RevolveFeature
 ```
 
 ## Basic Revolve
@@ -13,13 +13,13 @@ from nxopenkit import RevolveBuilder
 Use `create_revolve()` with profile curves, a direction or axis, and an axis point:
 
 ```python
-from nxopenkit import Part, Point, RevolveBuilder
+from nxopenkit import Part, Point, RevolveFeature
 
 profiles = Part.get_curves("PROFILE*")
 axis = Part.get_datum_axes("REVOLVE_AXIS*")[0]
 axis_point = Point.create_from_coordinates(0, 0, 0)
 
-revolve = RevolveBuilder.create_revolve(
+revolve = RevolveFeature.create_revolve(
     curves=profiles,
     direction=axis,
     axis_point=axis_point,
@@ -48,7 +48,7 @@ from nxopenkit import Point, Vector3d
 axis_point = Point.create_from_coordinates(0, 0, 0)
 axis_direction = Vector3d(0, 0, 1)
 
-revolve = RevolveBuilder.create_revolve(
+revolve = RevolveFeature.create_revolve(
     profiles,
     axis_direction,
     axis_point,
@@ -60,7 +60,7 @@ revolve = RevolveBuilder.create_revolve(
 Angles default to `0` and `360` degrees. Values may be numbers or strings containing NX expressions:
 
 ```python
-revolve = RevolveBuilder.create_revolve(
+revolve = RevolveFeature.create_revolve(
     profiles,
     axis,
     axis_point,
@@ -124,7 +124,7 @@ import NXOpen
 from nxopenkit import (
     Part,
     Point,
-    RevolveBuilder,
+    RevolveFeature,
 )
 
 profiles = Part.get_curves("PROFILE*")
@@ -133,7 +133,7 @@ axis_point = Point.create_from_coordinates(0, 0, 0)
 target = Part.get_bodies("TARGET*")[0]
 
 feature = (
-    RevolveBuilder.create_revolve(
+    RevolveFeature.create_revolve(
         profiles,
         axis,
         axis_point,
@@ -163,6 +163,6 @@ The returned object is `NXOpen.Features.RevolveBuilder`.
 
 ## Next Steps
 
-- [Extrude Builder](extrude_builder.md)
-- [Datum Builder](datum_builder.md)
-- [Feature Builders Overview](feature_builders_overview.md)
+- [Extrude Feature](extrude_feature.md)
+- [Datum Features](datum_features.md)
+- [Feature Overview](feature_overview.md)

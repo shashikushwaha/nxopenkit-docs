@@ -7,9 +7,9 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'NXOpenKit'
-copyright = '2026, Shashi Kant'
-author = 'Shashi Kant'
-release = '0.0.1'
+copyright = '2026, Shashi Kant Singh'
+author = 'Shashi Kant Singh'
+release = '1.0.0'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration

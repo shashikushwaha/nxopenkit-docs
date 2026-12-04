@@ -1,11 +1,11 @@
-# Extrude Builder
+# Extrude Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part. Profile and target names such as `PROFILE*` and `TARGET*` are examples that may need to be changed for your model.
 
-`ExtrudeBuilder` creates a feature by extruding one or more profile curves along a direction.
+`ExtrudeFeature` creates a feature by extruding one or more profile curves along a direction.
 
 ```python
-from nxopenkit import ExtrudeBuilder
+from nxopenkit import ExtrudeFeature
 ```
 
 ## Basic Extrusion
@@ -13,11 +13,11 @@ from nxopenkit import ExtrudeBuilder
 Use `create_extrude()` with profile curves, a start distance, and an optional end distance:
 
 ```python
-from nxopenkit import ExtrudeBuilder, Part
+from nxopenkit import ExtrudeFeature, Part
 
 profiles = Part.get_curves("PROFILE*")
 
-extrude = ExtrudeBuilder.create_extrude(
+extrude = ExtrudeFeature.create_extrude(
     curves=profiles,
     start_distance=0,
     end_distance=50,
@@ -39,9 +39,9 @@ Vector3d(0, 0, 1)
 Supply a custom direction with `direction`:
 
 ```python
-from nxopenkit import ExtrudeBuilder, Vector3d
+from nxopenkit import ExtrudeFeature, Vector3d
 
-extrude = ExtrudeBuilder.create_extrude(
+extrude = ExtrudeFeature.create_extrude(
     profiles,
     0,
     50,
@@ -56,7 +56,7 @@ The supplied vector is normalized by the builder.
 Distances may be numbers or strings containing valid NX expressions:
 
 ```python
-extrude = ExtrudeBuilder.create_extrude(
+extrude = ExtrudeFeature.create_extrude(
     profiles,
     start_distance=-10,
     end_distance="50",
@@ -136,13 +136,13 @@ An optional `draft_option` can be supplied for NXOpen `MultiDraft` angle configu
 ```python
 import NXOpen
 
-from nxopenkit import ExtrudeBuilder, Part, Vector3d
+from nxopenkit import ExtrudeFeature, Part, Vector3d
 
 profiles = Part.get_curves("PROFILE*")
 target = Part.get_bodies("TARGET*")[0]
 
 feature = (
-    ExtrudeBuilder.create_extrude(
+    ExtrudeFeature.create_extrude(
         profiles,
         start_distance=0,
         end_distance=50,
@@ -171,6 +171,6 @@ The returned object is `NXOpen.Features.ExtrudeBuilder`.
 
 ## Next Steps
 
-- [Revolve Builder](revolve_builder.md)
-- [Boolean Builder](boolean_builder.md)
-- [Feature Builders Overview](feature_builders_overview.md)
+- [Revolve Feature](revolve_feature.md)
+- [Boolean Feature](boolean_feature.md)
+- [Feature Overview](feature_overview.md)

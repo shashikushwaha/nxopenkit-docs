@@ -1,17 +1,17 @@
-# Point Builder
+# Point Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part.
 
-`PointBuilder` creates associative NX point features from coordinates or other geometry.
+`PointFeature` creates associative NX point features from coordinates or other geometry.
 
 ```python
-from nxopenkit import PointBuilder
+from nxopenkit import PointFeature
 ```
 
 ## Create from Coordinates
 
 ```python
-point = PointBuilder.create_from_coordinates(
+point = PointFeature.create_from_coordinates(
     x_cor=100,
     y_cor=50,
     z_cor=25,
@@ -27,14 +27,14 @@ from nxopenkit import Point3d
 
 coordinate = Point3d(100, 50, 25)
 
-point = PointBuilder.create_from_point3d(coordinate)
+point = PointFeature.create_from_point3d(coordinate)
 feature = point.commit_feature()
 ```
 
 ## Create from an Array
 
 ```python
-point = PointBuilder.create_from_array([100, 50, 25])
+point = PointFeature.create_from_array([100, 50, 25])
 feature = point.commit_feature()
 ```
 
@@ -49,7 +49,7 @@ from nxopenkit import Part
 
 curve = Part.get_curves()[0]
 
-point = PointBuilder.create_on_curve(
+point = PointFeature.create_on_curve(
     curves_edges=curve,
     percentage=50,
 )
@@ -65,7 +65,7 @@ Use normalized surface parameters:
 ```python
 face = Part.get_faces()[0]
 
-point = PointBuilder.create_on_face(
+point = PointFeature.create_on_face(
     face=face,
     u_value=0.5,
     v_value=0.5,
@@ -79,7 +79,7 @@ feature = point.commit_feature()
 point1 = Point.create_from_coordinates(0, 0, 0)
 point2 = Point.create_from_coordinates(100, 50, 25)
 
-point = PointBuilder.create_between_points(
+point = PointFeature.create_between_points(
     point1,
     point2,
     percentage_location=50,
@@ -92,11 +92,11 @@ The percentage defaults to `50`, placing the point halfway between the two point
 ## Create at a Curve Center
 
 ```python
-from nxopenkit import Part, PointBuilder
+from nxopenkit import Part, PointFeature
 
 curve = Part.get_curves()[0]
 
-point = PointBuilder.create_at_center(curve)
+point = PointFeature.create_at_center(curve)
 feature = point.commit_feature()
 ```
 
@@ -106,7 +106,7 @@ feature = point.commit_feature()
 curve1 = Part.get_curves()[0]
 curve2 = Part.get_curves()[1]
 
-point = PointBuilder.create_at_curves_intersection(
+point = PointFeature.create_at_curves_intersection(
     curve_edge1=curve1,
     curve_edge2=curve2,
 )
@@ -116,7 +116,7 @@ feature = point.commit_feature()
 Optional help points can guide NX when more than one intersection is possible:
 
 ```python
-point = PointBuilder.create_at_curves_intersection(
+point = PointFeature.create_at_curves_intersection(
     curve_edge1=curve1,
     curve_edge2=curve2,
     help_point1=Point3d(0, 0, 0),
@@ -131,7 +131,7 @@ from nxopenkit import Vector3d
 
 source = Point.create_from_coordinates(0, 0, 0)
 
-point = PointBuilder.create_offset_point(
+point = PointFeature.create_offset_point(
     point=source,
     vector=Vector3d(0, 0, 1),
     offset_distance=25,
@@ -145,7 +145,7 @@ feature = point.commit_feature()
 face = Part.get_faces()[0]
 curve = Part.get_curves()[0]
 
-point = PointBuilder.create_at_faces_curves_intersection(
+point = PointFeature.create_at_faces_curves_intersection(
     faces=face,
     curve_edge=curve,
 )
@@ -160,7 +160,7 @@ feature = point.commit_feature()
 plane = Part.get_datum_planes()[0]
 curve = Part.get_curves()[0]
 
-point = PointBuilder.create_at_plane_curves_intersection(
+point = PointFeature.create_at_plane_curves_intersection(
     plane=plane,
     curve_edge=curve,
 )
@@ -178,7 +178,7 @@ The returned object is `NXOpen.Features.PointFeatureBuilder`.
 
 ## Commit Result
 
-All factory methods return a `PointBuilder`. Commit it to obtain an NXOpenKit `Feature`:
+All factory methods return a `PointFeature`. Commit it to obtain an NXOpenKit `Feature`:
 
 ```python
 feature = point.commit_feature()
@@ -188,5 +188,5 @@ print(feature.name)
 ## Next Steps
 
 - [Creating Geometry](creating_geometry.md)
-- [Datum Builder](datum_builder.md)
-- [Feature Builders Overview](feature_builders_overview.md)
+- [Datum Features](datum_features.md)
+- [Feature Overview](feature_overview.md)

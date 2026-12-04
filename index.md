@@ -100,15 +100,15 @@ Getting Started/installation
 Getting Started/quickstart
 Getting Started/working_with_parts
 Getting Started/creating_geometry
-Getting Started/feature_builders_overview
-Getting Started/block_builder
-Getting Started/cylinder_builder
-Getting Started/sphere_builder
-Getting Started/extrude_builder
-Getting Started/revolve_builder
-Getting Started/boolean_builder
-Getting Started/datum_builder
-Getting Started/point_builder
+Getting Started/feature_overview
+Getting Started/block_feature
+Getting Started/cylinder_feature
+Getting Started/sphere_feature
+Getting Started/extrude_feature
+Getting Started/revolve_feature
+Getting Started/boolean_feature
+Getting Started/datum_features
+Getting Started/point_feature
 ```
 
 ```{toctree}

@@ -1,35 +1,35 @@
-# Datum Builders
+# Datum Features
 
 Before running these examples, open or create an NX part and make sure it is the active work part. Reference objects such as faces, curves, and points must exist in that part.
 
-Datum builders create reference geometry used to place features and establish a model coordinate system.
+Datum features create reference geometry used to place other features and establish a model coordinate system.
 
-NXOpenKit provides three datum builder types:
+NXOpenKit provides three datum feature classes:
 
-- `DatumPlaneBuilder`
-- `DatumAxisBuilder`
-- `DatumCsysBuilder`
+- `DatumPlaneFeature`
+- `DatumAxisFeature`
+- `DatumCsysFeature`
 
 ```python
 from nxopenkit import (
-    DatumPlaneBuilder,
-    DatumAxisBuilder,
-    DatumCsysBuilder,
+    DatumPlaneFeature,
+    DatumAxisFeature,
+    DatumCsysFeature,
 )
 ```
 
-## Datum Plane Builder
+## Datum Plane Feature
 
-`DatumPlaneBuilder` creates a datum plane using one of several NX plane construction methods.
+`DatumPlaneFeature` creates a datum plane using one of several NX plane construction methods.
 
 ### Fixed Principal Planes
 
 Create datum planes aligned with the principal coordinate planes:
 
 ```python
-xy_plane = DatumPlaneBuilder.create_along_xy_plane()
-yz_plane = DatumPlaneBuilder.create_along_yz_plane()
-zx_plane = DatumPlaneBuilder.create_along_zx_plane()
+xy_plane = DatumPlaneFeature.create_along_xy_plane()
+yz_plane = DatumPlaneFeature.create_along_yz_plane()
+zx_plane = DatumPlaneFeature.create_along_zx_plane()
 
 xy_feature = xy_plane.commit_feature()
 ```
@@ -42,7 +42,7 @@ Create a plane coincident with a face or another planar object:
 from nxopenkit import Part
 
 face = Part.get_faces()[0]
-plane = DatumPlaneBuilder.create_by_through_object(face)
+plane = DatumPlaneFeature.create_by_through_object(face)
 feature = plane.commit_feature()
 ```
 
@@ -51,7 +51,7 @@ feature = plane.commit_feature()
 Create a plane offset from geometry:
 
 ```python
-plane = DatumPlaneBuilder.create_at_distance(
+plane = DatumPlaneFeature.create_at_distance(
     geometry=face,
     number_of_plane=25,
 )
@@ -63,7 +63,7 @@ feature = plane.commit_feature()
 Create a plane at an angle from a sequence of reference objects:
 
 ```python
-plane = DatumPlaneBuilder.create_at_angle(
+plane = DatumPlaneFeature.create_at_angle(
     geometry=[face, Part.get_edges()[0]],
     angle=45,
 )
@@ -79,7 +79,7 @@ point1 = Point.create_from_coordinates(0, 0, 0)
 point2 = Point.create_from_coordinates(100, 0, 0)
 point3 = Point.create_from_coordinates(0, 100, 0)
 
-plane = DatumPlaneBuilder.create_by_three_points(
+plane = DatumPlaneFeature.create_by_three_points(
     point1,
     point2,
     point3,
@@ -98,7 +98,7 @@ direction = Direction.create_from_vector(
     Vector3d(0, 0, 1),
 )
 
-plane = DatumPlaneBuilder.create_by_point_direction(
+plane = DatumPlaneFeature.create_by_point_direction(
     point,
     direction,
 )
@@ -120,7 +120,7 @@ The class also provides helpers for:
 For example:
 
 ```python
-plane = DatumPlaneBuilder.create_along_vector(
+plane = DatumPlaneFeature.create_along_vector(
     origin=Point3d(10, 10, 10),
     vector=Vector3d(0, 0, 1),
 )
@@ -148,16 +148,16 @@ plane.offset(
 
 Use `set_plane_corner()` when configuring the four visible corner points of a plane.
 
-## Datum Axis Builder
+## Datum Axis Feature
 
-`DatumAxisBuilder` creates reference axes from points, directions, curves, faces, or intersections.
+`DatumAxisFeature` creates reference axes from points, directions, curves, faces, or intersections.
 
 ### Axis Along a Principal Direction
 
 ```python
-axis_x = DatumAxisBuilder.create_along_x_direction()
-axis_y = DatumAxisBuilder.create_along_y_direction()
-axis_z = DatumAxisBuilder.create_along_z_direction()
+axis_x = DatumAxisFeature.create_along_x_direction()
+axis_y = DatumAxisFeature.create_along_y_direction()
+axis_z = DatumAxisFeature.create_along_z_direction()
 
 axis_feature = axis_z.commit_feature()
 ```
@@ -171,7 +171,7 @@ direction = Direction.create_from_vector(
     Vector3d(0, 0, 1),
 )
 
-axis = DatumAxisBuilder.create_by_point_direction(
+axis = DatumAxisFeature.create_by_point_direction(
     point,
     direction,
 )
@@ -182,7 +182,7 @@ feature = axis.commit_feature()
 
 ```python
 curve = Part.get_curves()[0]
-axis = DatumAxisBuilder.create_on_curve_or_face_axis(curve)
+axis = DatumAxisFeature.create_on_curve_or_face_axis(curve)
 feature = axis.commit_feature()
 ```
 
@@ -192,17 +192,17 @@ feature = axis.commit_feature()
 plane1 = Part.get_datum_planes()[0]
 plane2 = Part.get_datum_planes()[1]
 
-axis = DatumAxisBuilder.create_by_intersection(plane1, plane2)
+axis = DatumAxisFeature.create_by_intersection(plane1, plane2)
 feature = axis.commit_feature()
 ```
 
 `create_on_curves_vector()` creates an axis based on position along a curve or connected curves:
 
 ```python
-from nxopenkit import DatumAxisBuilder, Part
+from nxopenkit import DatumAxisFeature, Part
 
 edge = Part.get_edges()[0]
-axis = DatumAxisBuilder.create_on_curves_vector(
+axis = DatumAxisFeature.create_on_curves_vector(
     curves=edge,
     arc_length=50,
     percent=True,
@@ -222,16 +222,16 @@ axis.axis_orientation(reverse_direction=True)
 
 Use `settings()` to control associativity and `resize()` to adjust the displayed end distance.
 
-## Datum Coordinate System Builder
+## Datum Coordinate System Feature
 
-`DatumCsysBuilder` creates a datum coordinate system using a transform.
+`DatumCsysFeature` creates a datum coordinate system using a transform.
 
 ### From X and Y Vectors
 
 ```python
-from nxopenkit import DatumCsysBuilder, Point3d, Vector3d
+from nxopenkit import DatumCsysFeature, Point3d, Vector3d
 
-csys = DatumCsysBuilder.create_by_xy_vector(
+csys = DatumCsysFeature.create_by_xy_vector(
     origin=Point3d(0, 0, 0),
     x_vector=Vector3d(1, 0, 0),
     y_vector=Vector3d(0, 1, 0),
@@ -243,13 +243,13 @@ feature = csys.commit_feature()
 ### From X and Z Directions
 
 ```python
-from nxopenkit import DatumCsysBuilder, Direction, Point, Point3d, Vector3d
+from nxopenkit import DatumCsysFeature, Direction, Point, Point3d, Vector3d
 
 origin = Point.create_from_coordinates(0, 0, 0)
 x_direction = Direction.create_from_vector(Point3d(0, 0, 0), Vector3d(1, 0, 0))
 z_direction = Direction.create_from_vector(Point3d(0, 0, 0), Vector3d(0, 0, 1))
 
-csys = DatumCsysBuilder.create_by_xz_dir(
+csys = DatumCsysFeature.create_by_xz_dir(
     origin,
     x_direction,
     z_direction,
@@ -276,7 +276,7 @@ feature = csys.commit_feature()
 
 ## Accessing an NXOpen Builder
 
-Every datum builder exposes `nx_builder`:
+Every datum feature wrapper exposes `nx_builder`, which provides access to its underlying NXOpen builder:
 
 ```python
 nx_plane_builder = plane.nx_builder
@@ -286,6 +286,6 @@ nx_csys_builder = csys.nx_builder
 
 ## Next Steps
 
-- [Point Builder](point_builder.md)
+- [Point Feature](point_feature.md)
 - [Creating Geometry](creating_geometry.md)
-- [Feature Builders Overview](feature_builders_overview.md)
+- [Feature Overview](feature_overview.md)

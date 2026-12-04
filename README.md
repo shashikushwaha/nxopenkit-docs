@@ -6,27 +6,27 @@ The NXOpenKit source code is maintained separately and is not included in this r
 
 **A Python toolkit for working with Siemens NX through the NX Open API.**
 
-NXOpenKit provides lightweight Python wrappers for common NX objects and feature-builder workflows. It does not replace NX Open or Siemens NX; instead, it makes tasks such as querying parts and creating geometry easier to read and reuse.
+NXOpenKit provides lightweight Python wrappers for common NX objects and feature workflows. It does not replace NX Open or Siemens NX; instead, it makes tasks such as querying parts and creating geometry easier to read and reuse.
 
 ## Highlights
 
 - Python wrapper objects for parts, bodies, faces, edges, points, curves, and datum geometry
-- Simplified block, cylinder, sphere, extrude, revolve, Boolean, datum, and point builders
-- Fluent feature-builder configuration and `commit_feature()` workflows
+- Feature classes for block, cylinder, sphere, extrude, revolve, Boolean, datum, and point geometry
+- Fluent feature configuration and `commit_feature()` workflows
 - Direct access to native NXOpen objects through `to_nx`
-- Direct access to the underlying feature builder through `nx_builder`
+- Direct access to the underlying NXOpen builder through `nx_builder`
 - Support for interactive NX scripting and standalone batch processing
 
 ## Why NXOpenKit?
 
-NX Open may require several low-level setup steps for basic modeling operations. NXOpenKit keeps the NX workflow familiar while reducing wrapper and builder boilerplate.
+NX Open may require several low-level setup steps for basic modeling operations. NXOpenKit keeps the NX workflow familiar while reducing repetitive setup.
 
 ```python
-from nxopenkit import BlockBuilder, Point
+from nxopenkit import BlockFeature, Point
 
 origin = Point.create_from_coordinates(0, 0, 0)
 
-block_feature = BlockBuilder.create_by_origin_lengths(
+block_feature = BlockFeature.create_by_origin_lengths(
     origin,
     xc_length=100,
     yc_length=60,
@@ -34,10 +34,10 @@ block_feature = BlockBuilder.create_by_origin_lengths(
 ).commit_feature()
 ```
 
-For advanced NX functionality, access the underlying builder or committed native object:
+For advanced NX functionality, access the underlying NXOpen builder or committed native object:
 
 ```python
-block = BlockBuilder.create_by_origin_lengths(
+block = BlockFeature.create_by_origin_lengths(
     origin,
     xc_length=100,
     yc_length=60,
@@ -116,15 +116,15 @@ The documentation is included in the repository under `docs/`.
 - [Quick Start](<Getting Started/quickstart.md>)
 - [Working with Parts](<Getting Started/working_with_parts.md>)
 - [Creating Geometry](<Getting Started/creating_geometry.md>)
-- [Feature Builders Overview](<Getting Started/feature_builders_overview.md>)
-- [Block Builder](<Getting Started/block_builder.md>)
-- [Cylinder Builder](<Getting Started/cylinder_builder.md>)
-- [Sphere Builder](<Getting Started/sphere_builder.md>)
-- [Extrude Builder](<Getting Started/extrude_builder.md>)
-- [Revolve Builder](<Getting Started/revolve_builder.md>)
-- [Boolean Builder](<Getting Started/boolean_builder.md>)
-- [Datum Builders](<Getting Started/datum_builder.md>)
-- [Point Builder](<Getting Started/point_builder.md>)
+- [Feature Overview](<Getting Started/feature_overview.md>)
+- [Block Feature](<Getting Started/block_feature.md>)
+- [Cylinder Feature](<Getting Started/cylinder_feature.md>)
+- [Sphere Feature](<Getting Started/sphere_feature.md>)
+- [Extrude Feature](<Getting Started/extrude_feature.md>)
+- [Revolve Feature](<Getting Started/revolve_feature.md>)
+- [Boolean Feature](<Getting Started/boolean_feature.md>)
+- [Datum Features](<Getting Started/datum_features.md>)
+- [Point Feature](<Getting Started/point_feature.md>)
 
 ## Public API Examples
 
@@ -140,21 +140,21 @@ nx_point = point.to_nx
 ### Create a Datum Axis
 
 ```python
-from nxopenkit import DatumAxisBuilder
+from nxopenkit import DatumAxisFeature
 
-axis = DatumAxisBuilder.create_along_z_direction()
+axis = DatumAxisFeature.create_along_z_direction()
 feature = axis.commit_feature()
 ```
 
 ### Create an Extrusion
 
 ```python
-from nxopenkit import ExtrudeBuilder, Part, Vector3d
+from nxopenkit import ExtrudeFeature, Part, Vector3d
 
 profiles = Part.get_curves("PROFILE*")
 
 feature = (
-    ExtrudeBuilder.create_extrude(
+    ExtrudeFeature.create_extrude(
         profiles,
         start_distance=0,
         end_distance=50,

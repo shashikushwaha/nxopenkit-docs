@@ -441,7 +441,7 @@ print("Features :", len(Part.get_features()))
 After learning how to work with parts, continue with:
 
 - Creating Geometry
-- Feature Builders
+- Feature Classes
 - Selection Rules
 - Measurements
 - Attributes

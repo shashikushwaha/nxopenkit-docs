@@ -329,15 +329,15 @@ This makes it easy to use NXOpenKit for day-to-day automation while still access
 
 After learning the geometry classes, continue with:
 
-- [Feature Builders Overview](feature_builders_overview.md)
-- [BlockBuilder](block_builder.md)
-- [CylinderBuilder](cylinder_builder.md)
-- [SphereBuilder](sphere_builder.md)
-- [ExtrudeBuilder](extrude_builder.md)
-- [RevolveBuilder](revolve_builder.md)
-- [BooleanBuilder](boolean_builder.md)
-- [Datum Builders](datum_builder.md)
-- [PointBuilder](point_builder.md)
+- [Feature Overview](feature_overview.md)
+- [BlockFeature](block_feature.md)
+- [CylinderFeature](cylinder_feature.md)
+- [SphereFeature](sphere_feature.md)
+- [ExtrudeFeature](extrude_feature.md)
+- [RevolveFeature](revolve_feature.md)
+- [BooleanFeature](boolean_feature.md)
+- [Datum Features](datum_features.md)
+- [PointFeature](point_feature.md)
 
 ## Beginner Terms
 
@@ -347,7 +347,7 @@ After learning the geometry classes, continue with:
 - **Vector3d**: A three-dimensional direction and magnitude represented by X, Y, and Z components.
 - **Body**: Solid or sheet geometry in a part.
 - **Feature**: A modeling operation such as a block, cylinder, extrude, or revolve.
-- **Builder**: A configurable NX operation that is committed to create a feature.
+- **Feature class**: A configurable NXOpenKit object that creates a model feature when committed.
 - **Wrapper**: An NXOpenKit object that provides Python-friendly access to a native NXOpen object.
 - **`to_nx`**: Exposes the native NXOpen object behind an NXOpenKit wrapper.
-- **`commit_feature()`**: Finishes a feature builder and creates the corresponding NX feature.
+- **`commit_feature()`**: Commits the configured feature and returns the corresponding NX feature wrapper.

@@ -1,14 +1,14 @@
-# Sphere Builder
+# Sphere Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part. Replace example names such as `SPHERE_ARC*` or `TARGET*` with objects in your model.
 
-`SphereBuilder` creates spherical solid features in the active NX work part. It supports two construction methods:
+`SphereFeature` creates spherical solid features in the active NX work part. It supports two construction methods:
 
 - Center point and diameter
 - Existing arc
 
 ```python
-from nxopenkit import SphereBuilder
+from nxopenkit import SphereFeature
 ```
 
 ## Create by Center Point and Diameter
@@ -16,11 +16,11 @@ from nxopenkit import SphereBuilder
 Use `create_by_center_point_diameter()` to create a sphere from its center and diameter:
 
 ```python
-from nxopenkit import Point, SphereBuilder
+from nxopenkit import Point, SphereFeature
 
 center = Point.create_from_coordinates(0, 0, 0)
 
-sphere = SphereBuilder.create_by_center_point_diameter(
+sphere = SphereFeature.create_by_center_point_diameter(
     center_point=center,
     diameter=50,
 )
@@ -32,7 +32,7 @@ For a radius-based workflow, convert the desired radius to diameter:
 
 ```python
 radius = 25
-sphere = SphereBuilder.create_by_center_point_diameter(
+sphere = SphereFeature.create_by_center_point_diameter(
     center,
     radius * 2,
 )
@@ -43,11 +43,11 @@ sphere = SphereBuilder.create_by_center_point_diameter(
 Use `create_by_arc()` when the sphere should be created from an existing arc:
 
 ```python
-from nxopenkit import Part, SphereBuilder
+from nxopenkit import Part, SphereFeature
 
 arc = Part.get_curves("SPHERE_ARC*")[0]
 
-sphere = SphereBuilder.create_by_arc(arc)
+sphere = SphereFeature.create_by_arc(arc)
 feature = sphere.commit_feature()
 ```
 
@@ -69,11 +69,11 @@ Use `boolean()` to unite, subtract, or intersect the sphere with another body:
 ```python
 import NXOpen
 
-from nxopenkit import Part, SphereBuilder
+from nxopenkit import Part, SphereFeature
 
 target_body = Part.get_bodies("TARGET*")[0]
 
-sphere = SphereBuilder.create_by_center_point_diameter(
+sphere = SphereFeature.create_by_center_point_diameter(
     center,
     50,
 )
@@ -99,8 +99,8 @@ The returned object is `NXOpen.Features.SphereBuilder`.
 
 ## Next Steps
 
-- [Cylinder Builder](cylinder_builder.md)
-- [Boolean Builder](boolean_builder.md)
-- [Feature Builders Overview](feature_builders_overview.md)
+- [Cylinder Feature](cylinder_feature.md)
+- [Boolean Feature](boolean_feature.md)
+- [Feature Overview](feature_overview.md)
 
 Name patterns such as `SPHERE_ARC*` and `TARGET*` are illustrative. Replace them with names that exist in your NX part.

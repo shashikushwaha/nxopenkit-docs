@@ -1,8 +1,8 @@
-# Block Builder
+# Block Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part. Use `Part.work_part()` in interactive NX scripts or `Part.open_part(...)` in batch scripts.
 
-`BlockBuilder` creates rectangular solid features in the active NX work part. It supports three construction methods:
+`BlockFeature` creates rectangular solid features in the active NX work part. It supports three construction methods:
 
 - Origin and edge lengths
 - Two points and height
@@ -11,7 +11,7 @@ Before running these examples, open or create an NX part and make sure it is the
 ## Import
 
 ```python
-from nxopenkit import BlockBuilder, Point
+from nxopenkit import BlockFeature, Point
 ```
 
 ## Create by Origin and Edge Lengths
@@ -21,7 +21,7 @@ Use `create_by_origin_lengths()` to create a block from an origin point and dime
 ```python
 origin = Point.create_from_coordinates(0, 0, 0)
 
-block = BlockBuilder.create_by_origin_lengths(
+block = BlockFeature.create_by_origin_lengths(
     origin_point=origin,
     xc_length=100,
     yc_length=60,
@@ -34,7 +34,7 @@ feature = block.commit_feature()
 The default dimensions are `100` for all three edge lengths.
 
 ```python
-block = BlockBuilder.create_by_origin_lengths(origin)
+block = BlockFeature.create_by_origin_lengths(origin)
 feature = block.commit_feature()
 ```
 
@@ -46,7 +46,7 @@ Use `create_by_two_points_height()` to define a base edge from two points and ad
 base_origin = Point.create_from_coordinates(0, 0, 0)
 second_point = Point.create_from_coordinates(100, 0, 0)
 
-block = BlockBuilder.create_by_two_points_height(
+block = BlockFeature.create_by_two_points_height(
     origin_point=base_origin,
     second_point=second_point,
     height=40,
@@ -63,7 +63,7 @@ Use `create_by_two_diagonal_points()` to create a block between two opposite cor
 corner1 = Point.create_from_coordinates(0, 0, 0)
 corner2 = Point.create_from_coordinates(100, 60, 40)
 
-block = BlockBuilder.create_by_two_diagonal_points(
+block = BlockFeature.create_by_two_diagonal_points(
     origin_point=corner1,
     second_point=corner2,
 )
@@ -76,7 +76,7 @@ feature = block.commit_feature()
 Use `settings()` to control whether the block origin is associated with its parent geometry:
 
 ```python
-block = BlockBuilder.create_by_origin_lengths(
+block = BlockFeature.create_by_origin_lengths(
     origin,
     100,
     60,
@@ -96,12 +96,12 @@ Use `boolean()` to combine the block with an existing body:
 ```python
 import NXOpen
 
-from nxopenkit import BlockBuilder, Part, Point
+from nxopenkit import BlockFeature, Part, Point
 
 origin = Point.create_from_coordinates(0, 0, 0)
 target_body = Part.get_bodies()[0]
 
-block = BlockBuilder.create_by_origin_lengths(
+block = BlockFeature.create_by_origin_lengths(
     origin,
     100,
     60,
@@ -130,7 +130,7 @@ A target body is required for Unite, Subtract, and Intersect operations. Blocks 
 The `nx_builder` property exposes the underlying NXOpen block feature builder:
 
 ```python
-block = BlockBuilder.create_by_origin_lengths(
+block = BlockFeature.create_by_origin_lengths(
     origin,
     100,
     60,
@@ -142,11 +142,11 @@ nx_builder = block.nx_builder
 print(type(nx_builder).__name__)
 ```
 
-Use this object for NXOpen options that are not yet exposed by `BlockBuilder`.
+Use this object for NXOpen options that are not yet exposed by `BlockFeature`.
 
 ## Committing a Block
 
-`commit_feature()` commits the builder and returns an NXOpenKit `Feature` wrapper:
+`commit_feature()` commits the configured feature and returns an NXOpenKit `Feature` wrapper:
 
 ```python
 feature = block.commit_feature()
@@ -159,13 +159,13 @@ The `Feature` wrapper provides access to the committed NX feature and the underl
 
 ## Fluent Usage
 
-Because configuration methods return the builder, the workflow can be chained:
+Because configuration methods return the feature object, the workflow can be chained:
 
 ```python
 import NXOpen
 
 feature = (
-    BlockBuilder.create_by_origin_lengths(
+    BlockFeature.create_by_origin_lengths(
         origin,
         100,
         60,
@@ -184,5 +184,5 @@ For Unite, Subtract, or Intersect, pass a `Body` wrapper as the target. Use the 
 
 ## Next Steps
 
-- [Feature Builders Overview](feature_builders_overview.md)
+- [Feature Overview](feature_overview.md)
 - [Creating Geometry](creating_geometry.md)

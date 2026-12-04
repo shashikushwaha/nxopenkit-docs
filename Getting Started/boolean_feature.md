@@ -1,11 +1,11 @@
-# Boolean Builder
+# Boolean Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part. The target and tool name patterns in this page are examples; replace them with bodies in your model.
 
-`BooleanBuilder` combines a target body with one or more tool bodies using Unite, Subtract, or Intersect.
+`BooleanFeature` combines a target body with one or more tool bodies using Unite, Subtract, or Intersect.
 
 ```python
-from nxopenkit import BooleanBuilder
+from nxopenkit import BooleanFeature
 ```
 
 ## Operations
@@ -23,12 +23,12 @@ Use the dedicated factory methods:
 Unite adds the tool bodies to the target body:
 
 ```python
-from nxopenkit import BooleanBuilder, Part
+from nxopenkit import BooleanFeature, Part
 
 target = Part.get_bodies("TARGET*")[0]
 tools = Part.get_bodies("TOOL*")
 
-boolean = BooleanBuilder.create_unit(
+boolean = BooleanFeature.create_unit(
     target_body=target,
     tool_bodies=tools,
 )
@@ -43,7 +43,7 @@ At least one tool body is required.
 Subtract removes the tool bodies from the target body:
 
 ```python
-boolean = BooleanBuilder.create_subtract(
+boolean = BooleanFeature.create_subtract(
     target_body=target,
     tool_bodies=tools,
 )
@@ -56,7 +56,7 @@ feature = boolean.commit_feature()
 Intersect retains the regions shared by the target and tool bodies:
 
 ```python
-boolean = BooleanBuilder.create_intersect(
+boolean = BooleanFeature.create_intersect(
     target_body=target,
     tool_bodies=tools,
 )
@@ -71,7 +71,7 @@ The constructor can be used directly with an NX Boolean operation enum:
 ```python
 import NXOpen
 
-boolean = BooleanBuilder(
+boolean = BooleanFeature(
     target_body=target,
     tool_bodies=tools,
     boolean_type=NXOpen.Features.Feature.BooleanType.Unite,
@@ -116,17 +116,17 @@ print(type(nx_builder).__name__)
 
 The returned object is `NXOpen.Features.BooleanBuilder`.
 
-## Boolean in a Feature Builder
+## Boolean During Feature Creation
 
-Block, cylinder, sphere, extrude, and revolve builders also provide a `boolean()` method for setting a Boolean operation as part of feature creation:
+Block, cylinder, sphere, extrude, and revolve feature classes also provide a `boolean()` method for setting a Boolean operation as part of feature creation:
 
 ```python
 import NXOpen
 
-from nxopenkit import ExtrudeBuilder
+from nxopenkit import ExtrudeFeature
 
 feature = (
-    ExtrudeBuilder.create_extrude(profiles, 0, 50)
+    ExtrudeFeature.create_extrude(profiles, 0, 50)
     .boolean(
         NXOpen.GeometricUtilities.BooleanOperation.BooleanType.Subtract,
         [target_body],
@@ -135,11 +135,11 @@ feature = (
 )
 ```
 
-Use `BooleanBuilder` when the Boolean operation is the main operation rather than an option on another feature builder.
+Use `BooleanFeature` when the Boolean operation is the main operation rather than an option on another feature class.
 
 ## Next Steps
 
-- [Cylinder Builder](cylinder_builder.md)
-- [Sphere Builder](sphere_builder.md)
-- [Extrude Builder](extrude_builder.md)
-- [Revolve Builder](revolve_builder.md)
+- [Cylinder Feature](cylinder_feature.md)
+- [Sphere Feature](sphere_feature.md)
+- [Extrude Feature](extrude_feature.md)
+- [Revolve Feature](revolve_feature.md)
