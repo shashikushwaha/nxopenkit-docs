@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/Getting%20Started/installation.md)
+
 # Installation
 
 ## Requirements

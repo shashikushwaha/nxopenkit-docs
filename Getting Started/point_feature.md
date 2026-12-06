@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/Getting%20Started/point_feature.md)
+
 # Point Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part.

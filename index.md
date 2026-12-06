@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/index.md)
+
 # NXOpenKit
 
 **A modern Python toolkit for Siemens NX Open development.**
@@ -109,6 +111,8 @@ Getting Started/revolve_feature
 Getting Started/boolean_feature
 Getting Started/datum_features
 Getting Started/point_feature
+Getting Started/measurement
+Getting Started/uf_manager
 ```
 
 ```{toctree}

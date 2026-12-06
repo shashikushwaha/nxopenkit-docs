@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/Getting%20Started/revolve_feature.md)
+
 # Revolve Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part. Profile and axis names such as `PROFILE*` and `REVOLVE_AXIS*` are examples; replace them with objects in your model.

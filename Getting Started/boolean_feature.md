@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/Getting%20Started/boolean_feature.md)
+
 # Boolean Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part. The target and tool name patterns in this page are examples; replace them with bodies in your model.

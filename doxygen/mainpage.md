@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/doxygen/mainpage.md)
+
 # NXOpenKit API Reference
 
 NXOpenKit provides a Python interface for automating Siemens NX. This reference documents the package's public classes, methods, and types.

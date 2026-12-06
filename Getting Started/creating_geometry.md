@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/Getting%20Started/creating_geometry.md)
+
 # Creating Geometry
 
 NXOpenKit provides a set of geometry classes that simplify the creation and manipulation of NX geometry.

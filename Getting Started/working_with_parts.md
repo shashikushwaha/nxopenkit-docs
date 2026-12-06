@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/Getting%20Started/working_with_parts.md)
+
 # Working with Parts
 
 The `Part` class is the primary entry point for working with NX part files. It provides methods for opening, saving, querying, and accessing geometry within a part.

@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/README.md)
+
 # NXOpenKit
 
 This repository contains documentation for NXOpenKit.
@@ -125,6 +127,8 @@ The documentation is included in the repository under `docs/`.
 - [Boolean Feature](<Getting Started/boolean_feature.md>)
 - [Datum Features](<Getting Started/datum_features.md>)
 - [Point Feature](<Getting Started/point_feature.md>)
+- [Measurement](<Getting Started/measurement.md>)
+- [UF Manager](<Getting Started/uf_manager.md>)
 
 ## Public API Examples
 

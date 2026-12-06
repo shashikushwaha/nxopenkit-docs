@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/Getting%20Started/sphere_feature.md)
+
 # Sphere Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part. Replace example names such as `SPHERE_ARC*` or `TARGET*` with objects in your model.

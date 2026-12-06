@@ -1,3 +1,5 @@
+[✏️ Edit this page](https://github.com/shashikushwaha/nxopenkit-docs/blob/main/Getting%20Started/extrude_feature.md)
+
 # Extrude Feature
 
 Before running these examples, open or create an NX part and make sure it is the active work part. Profile and target names such as `PROFILE*` and `TARGET*` are examples that may need to be changed for your model.
