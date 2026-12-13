@@ -1,0 +1,25 @@
+<svg width="700" height="280" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="frontFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55C7FF"/>
+      <stop offset="100%" stop-color="#0078D4"/>
+    </linearGradient>
+    <linearGradient id="topFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5E4FF"/>
+      <stop offset="100%" stop-color="#55C7FF"/>
+    </linearGradient>
+    <linearGradient id="sideFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0065B3"/>
+      <stop offset="100%" stop-color="#004E8A"/>
+    </linearGradient>
+  </defs>
+  <polygon points="90,70 160,35 230,70 160,105" fill="url(#topFace)" stroke="#005A9E" stroke-width="2"/>
+  <polygon points="90,70 160,105 160,185 90,150" fill="url(#frontFace)" stroke="#005A9E" stroke-width="2"/>
+  <polygon points="160,105 230,70 230,150 160,185" fill="url(#sideFace)" stroke="#005A9E" stroke-width="2"/>
+  <text x="160" y="140" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="white">NXOpen</text>
+  <line x1="160" y1="185" x2="160" y2="215" stroke="#0078D4" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="160" cy="230" r="14" fill="#FF8C00"/>
+  <text x="290" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#003A6D">NXOpen</text>
+  <text x="525" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#FF8C00">Kit</text>
+  <text x="292" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#6B7280">Python Toolkit for Siemens NX Automation</text>
+</svg>

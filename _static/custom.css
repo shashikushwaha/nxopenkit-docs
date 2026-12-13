@@ -1,0 +1,5 @@
+/* Custom styles for the NXOpenKit documentation. */
+
+.sidebar-brand .sidebar-logo {
+  max-width: 180px;
+}

@@ -2,6 +2,14 @@
 
 # NXOpenKit
 
+```{image} _static/nxopenkit-logo.svg
+:alt: NXOpenKit logo
+:width: 520px
+:align: left
+```
+
+<br clear="left">
+
 **A modern Python toolkit for Siemens NX Open development.**
 
 NXOpenKit simplifies Siemens NX automation by providing a clean, type-safe, and developer-friendly API on top of NX Open. It reduces boilerplate code, improves readability, and enhances productivity when developing NX automation solutions.
@@ -40,8 +48,6 @@ Developing directly with NX Open often involves repetitive code and navigating c
 ```python
 import math
 import NXOpen
-import NXOpen.Features
-import NXOpen.GeometricUtilities
     
 theSession  = NXOpen.Session.GetSession()
 results = theSession.Parts.OpenActiveDisplay(filePath, NXOpen.DisplayPartOption.AllowAdditional)
@@ -83,6 +89,14 @@ print(part.name)
 
 ---
 
+## Support
+
+If you encounter any issues or have suggestions for improvements, please create an issue in the project repository.
+
+[Issues](https://github.com/shashikushwaha/nxopenkit-docs/issues)
+
+---
+
 ## Documentation
 
 Browse the [Doxygen API Reference](api/html/index.html).
@@ -95,7 +109,7 @@ doxygen-api
 ```
 
 ```{toctree}
-:maxdepth: 2
+:maxdepth: 1
 :caption: Getting Started
 
 Getting Started/installation
@@ -125,12 +139,8 @@ LICENSE
 
 ---
 
-## Support
-
-If you encounter any issues or have suggestions for improvements, please create an issue in the project repository.
-
----
-
 ## License
 
 NXOpenKit is distributed under the MIT License. See the LICENSE file for details.
+
+---

@@ -50,6 +50,8 @@ exclude_patterns = []
 html_theme = 'furo'
 html_static_path = ['_static']
 html_css_files = ['custom.css']
+html_logo = '_static/nxopenkit-logo.svg'
+html_favicon = '_static/nxopenkit-logo.svg'
 html_theme_options = {
     "navigation_with_keys": True,
     "top_of_page_button": "edit",

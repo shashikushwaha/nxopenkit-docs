@@ -151,6 +151,39 @@ block_feat = BlockFeature.create_by_origin_lengths(
 ).commit_feature()
 ```
 
+## Use NXOpenKit in Jupyter Notebook
+
+To use NXOpenKit and NX Open from Jupyter Notebook on Windows, set `PYTHONPATH` before starting Jupyter:
+
+```cmd
+set PYTHONPATH=%UGII_BASE_DIR%\NXBIN\python;%PYTHONPATH%
+```
+
+Install Jupyter and launch it from the same command prompt:
+
+```cmd
+python -m pip install jupyter
+python -m jupyter notebook
+```
+
+Then use NXOpenKit inside a notebook cell:
+
+```python
+from nxopenkit import Point3d
+
+point = Point3d(1.0, 2.0, 3.0)
+print(point)
+```
+
+```{raw} html
+<video controls preload="metadata" style="width: 100%; max-width: 960px;">
+  <source src="../_static/jupyter_demo.mp4" type="video/mp4">
+  Your browser does not support the video element.
+</video>
+```
+
+---
+
 ## Known Limitation
 
 > NX Journal execution creates a new Python interpreter each time a journal is executed.
