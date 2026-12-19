@@ -119,6 +119,15 @@ Getting Started/creating_geometry
 Getting Started/feature_overview
 Getting Started/block_feature
 Getting Started/cylinder_feature
+Getting Started/hole
+Getting Started/trim_body
+Getting Started/edge_blend
+Getting Started/chamfer_feature
+Getting Started/pattern_feature
+Getting Started/export_step_feature
+Getting Started/sketch_feature
+Getting Started/sketch
+Getting Started/composite_curve_feature
 Getting Started/sphere_feature
 Getting Started/extrude_feature
 Getting Started/revolve_feature

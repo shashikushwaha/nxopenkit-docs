@@ -51,6 +51,10 @@ Each feature class represents a specific NX feature type:
 
 - [`BlockFeature`](block_feature.md)
 - [`CylinderFeature`](cylinder_feature.md)
+- [`HoleFeature`](hole.md)
+- [`TrimBodyFeature`](trim_body.md)
+- [`EdgeBlendFeature`](edge_blend.md)
+- [`FaceBlendFeature`](face_blend.md)
 - [`SphereFeature`](sphere_feature.md)
 - [`ExtrudeFeature`](extrude_feature.md)
 - [`RevolveFeature`](revolve_feature.md)
