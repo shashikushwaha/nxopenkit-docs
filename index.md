@@ -119,6 +119,9 @@ Getting Started/creating_geometry
 Getting Started/feature_overview
 Getting Started/block_feature
 Getting Started/cylinder_feature
+Getting Started/hole
+Getting Started/trim_body
+Getting Started/edge_blend
 Getting Started/sphere_feature
 Getting Started/extrude_feature
 Getting Started/revolve_feature
