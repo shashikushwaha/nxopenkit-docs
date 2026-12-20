@@ -122,6 +122,7 @@ Getting Started/cylinder_feature
 Getting Started/hole
 Getting Started/trim_body
 Getting Started/edge_blend
+Getting Started/face_blend
 Getting Started/chamfer_feature
 Getting Started/pattern_feature
 Getting Started/export_step_feature
