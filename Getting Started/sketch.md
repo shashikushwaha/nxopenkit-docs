@@ -100,3 +100,128 @@ finally:
 `SketchVertex` provides `WHOLE`, `START`, `END`, `CENTER` and `MIDPOINT`.
 Choose a vertex appropriate to the geometry. Avoid redundant constraints
 when the sketch already has inferred or explicit constraints.
+
+### Check constraint status
+
+With the sketch active, call `sketch.is_fully_constrained()` for a boolean
+and `sketch.degrees_of_freedom()` for the remaining degrees of freedom.
+NX calculates the status each time. Only the well-constrained status returns
+`True`; over-constrained and conflicting sketches return `False`.
+NX recommends disabling Work Region when checking status.
+Use `sketch.constrain_fully_fixed(line)` to fix a curve and its vertices.
+`constrain_fixed()` may leave vertex degrees of freedom.
+
+## Inspecting profiles
+
+Use `get_profile()` to retrieve sketch curves. It includes construction curves,
+so pass an explicit list to the analysis methods when the sketch contains them.
+Profile analysis currently supports straight lines in the sketch plane. Arcs and
+splines raise `ValueError` during analysis. Select those separately until curved
+profile analysis is available.
+
+```python
+from nxopenkit import Point3d
+
+sketch.activate()
+try:
+    pts = [Point3d(0, 0, 0), Point3d(10, 0, 0),
+           Point3d(10, 5, 0), Point3d(0, 5, 0)]
+    lines = [sketch.create_line(pts[i], pts[(i+1) % 4]) for i in range(4)]
+    report = sketch.validate_profile(lines, tolerance=0.001)
+    if report["valid"]:
+        loops = sketch.get_profile_loops(lines)
+        print(sketch.get_profile_area(lines))       # 50, square part units
+        print(sketch.get_profile_perimeter(lines))  # 30, part units
+    else:
+        print(report["issues"])
+finally:
+    sketch.deactivate()
+```
+
+Validation checks endpoint gaps, branching and line intersections. Loops are
+ordered by connectivity, with each curve retaining its original direction.
+Nested loops contribute holes to the area. For extrusion, flatten the desired
+loops into the curve list accepted by `ExtrudeFeature.create_extrude()`.
+
+`get_geometry_by_name(name)` returns matching sketch objects.
+`get_constraints()` and `get_dimensions()` return wrapped NX constraints.
+`get_plane()` returns the model-space origin and X, Y and normal axes.
+`get_constraint_status()` returns the NX status, remaining degrees of freedom
+and the fully constrained flag. Status calculation requires an active sketch.
+
+## Dimensions
+
+Dimension methods accept a label location in absolute coordinates and a
+numeric value or NX expression string. Lengths use the part's base length
+unit. Numeric angles use degrees and are converted to NX base radians.
+Angular expression strings use NX base radians directly. Dimensions are driving by default.
+Use `reference=True` for supported reference dimensions.
+
+```python
+from nxopenkit import Point3d, SketchVertex
+
+sketch.activate()
+try:
+    line = sketch.create_line(Point3d(0, 0, 0), Point3d(10, 5, 0))
+    sketch.dimension_horizontal(
+        line, line, Point3d(5, -5, 0), 10,
+        first_vertex=SketchVertex.START, second_vertex=SketchVertex.END,
+    )
+finally:
+    sketch.deactivate()
+```
+
+Available methods include `dimension_length`, `dimension_horizontal`,
+`dimension_vertical`, `dimension_angle`, `dimension_radius`,
+`dimension_diameter`, and `dimension_perimeter`. Use `dimension_between`
+for a distance between selected geometry or vertices. Perimeter dimensions
+support driving mode only. Avoid adding conflicting driving dimensions.
+
+### Point-to-point and perpendicular dimensions
+
+```python
+sketch.dimension_point_to_point(p1, p2, Point3d(2, 6, 0), 5)
+sketch.dimension_perpendicular(line, point, Point3d(7, 2, 0), 4)
+sketch.dimension_cylindrical(circle, Point3d(8, 8, 0), 10)
+```
+
+Point-to-point accepts point wrappers or curve vertices using `first_vertex`
+and `second_vertex`. Perpendicular measures the point-to-line distance.
+Cylindrical uses a circle's diameter as the cross-section dimension. NX
+sketch dimensions do not expose a separate cylindrical dimension type.
+
+### Checking driving dimensions
+
+Measure the geometry after changing a driving expression. NX perimeter
+constraints may have no visible annotation. The perimeter origin may be ignored
+by NX. Use the associated expression to inspect or change the driving value.
+
+```python
+import math
+import NXOpen
+from nxopenkit import Point3d
+
+sketch.activate()
+try:
+    a = sketch.create_line(Point3d(0, 0, 0), Point3d(10, 0, 0))
+    b = sketch.create_line(Point3d(0, 0, 0), Point3d(0, 10, 0))
+    dimension = sketch.dimension_angle(a, b, Point3d(4, 4, 0), 90)
+    # Numeric API input is degrees. NX expression formulas use radians.
+    session = NXOpen.Session.GetSession()
+    mark = session.SetUndoMark(NXOpen.Session.MarkVisibility.Invisible, "Edit angle")
+    try:
+        dimension.to_nx.AssociatedExpression.SetFormula(str(math.radians(60)))
+        sketch.to_nx.LocalUpdate()
+        session.UpdateManager.DoUpdate(mark)
+        sketch.to_nx.Update()
+    finally:
+        session.DeleteUndoMark(mark, None)
+finally:
+    sketch.deactivate()
+```
+
+When updating an expression through NX directly, run the NX update manager
+as needed to solve dependent geometry. The NX integration tests measure line
+lengths with vector magnitudes, angles with dot and cross products, and
+point-to-line distances with the cross product divided by line length.
+For perimeter, the test sums the lengths of the selected lines.
