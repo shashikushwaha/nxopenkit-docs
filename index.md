@@ -123,6 +123,9 @@ Getting Started/hole
 Getting Started/trim_body
 Getting Started/edge_blend
 Getting Started/face_blend
+Getting Started/face
+Getting Started/body
+Getting Started/geometry_inspection
 Getting Started/chamfer_feature
 Getting Started/pattern_feature
 Getting Started/export_step_feature
@@ -144,13 +147,16 @@ Getting Started/uf_manager
 :caption: Project Information
 
 README
-LICENSE
+release_notes
+license
 ```
 
 ---
 
 ## License
 
-NXOpenKit is distributed under the MIT License. See the LICENSE file for details.
+NXOpenKit does not bypass Siemens NX licensing. NX-dependent functionality requires a valid Siemens NX license and any applicable NX Open or module entitlements. Users must comply with the applicable Siemens software license agreement and terms.
+
+NXOpenKit is distributed under the MIT License. See the [MIT License](license.md) for details.
 
 ---

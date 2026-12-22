@@ -4,10 +4,11 @@
 
 ## Requirements
 
-NXOpenKit requires:
+NXOpenKit supports Siemens NX installations with a compatible NX Open Python environment. The current package requires Python 3.8 or later. NX installations using Python 3.6 or 3.7 are not supported by this package release.
+
 
 - Python 3.8 or later
-- A Siemens NX version that uses Python 3.8
+- Any Siemens NX version using Python 3.6 or later, provided its Python interpreter also meets the package minimum
 - A valid Siemens NX installation
 
 ## Configure the UGII_BASE_DIR Environment Variable

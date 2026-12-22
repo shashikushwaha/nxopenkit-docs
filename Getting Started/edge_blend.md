@@ -80,3 +80,82 @@ with EdgeBlendFeature.create_by_edges(edges, radius=3) as blend:
 ```
 
 See [Feature Overview](feature_overview.md) for the general workflow.
+
+## Blend the current NX selection
+
+Select edges in the NX graphics window before invoking the script or agent tool.
+
+```python
+from nxopenkit import Selection, EdgeBlendFeature
+
+print(Selection.describe())
+with EdgeBlendFeature.create_from_selection(radius=5) as builder:
+    feature = builder.commit_feature()
+```
+
+Radius is in work-part length units. For a 5 mm blend, use 5 in a millimeter
+part or convert to the part's units first. The selection must contain only
+edges. An empty or mixed selection raises an error.
+
+An agent can expose `Selection.describe()` as a read-only tool and the blend
+operation as a separate tool. Execute both inside the active NX UI session.
+Selection tags identify objects in that session and can become stale after
+model changes. Re-read selection before committing. Headless sessions have no
+graphics-window selection.
+
+For example, after interpreting “apply a 5 mm blend on selected edge”, the
+agent checks the selection type and part units, then invokes the blend tool.
+If a face or curve is selected, ask the user to select an edge or specify the
+intended operation. A face can have multiple boundary edges.
+
+For commands with explicit millimeter values, use the unit-aware factory
+
+```python
+with EdgeBlendFeature.create_from_selection_mm(radius=5) as builder:
+    feature = builder.commit_feature()
+```
+
+This converts millimeters to inches for an inch work part and rejects
+unsupported unit systems.
+
+An agent tool can call the following operation after validating the user request
+
+```python
+def apply_selected_edge_blend(radius_mm: float):
+    from nxopenkit import EdgeBlendFeature
+    feature = EdgeBlendFeature.apply_to_selection_mm(radius_mm)
+    return {"feature_tag": feature.tag}
+```
+
+Register this function with your agent's MCP server and execute it in the
+active NX UI session. The function commits the feature. NX can reject a radius
+that does not fit the selected geometry.
+
+## Agent tool interface
+
+Run these functions inside the active NX UI process. They return dictionaries
+that can be serialized as JSON. Register `call_tool` with your MCP transport
+or other agent host.
+
+```python
+from nxopenkit.agent import call_tool
+
+inspection = call_tool("inspect_selection")
+snapshot = inspection["result"]
+preview = call_tool("preview_edge_blend", radius_mm=5, snapshot=snapshot)
+# After the user approves the change:
+result = call_tool("apply_edge_blend", radius_mm=5, snapshot=snapshot)
+# To undo the most recent operation:
+if result["ok"]:
+    undo = call_tool("undo_operation", undo_token=result["result"]["undo_token"])
+```
+
+Check `ok` before reading `result`. Failures contain an error code and
+message. Selection changes require a fresh inspection. Preview is transient
+and is discarded when the call returns. Applying creates a feature using
+millimeters converted to the work part's units. The result includes feature
+and body tags and an undo token. Tokens work in the current process and undo
+is refused if a later visible NX undo mark exists or the work part changed.
+Use NX Undo to review later operations. The toolkit provides the tool
+functions; the host must arrange execution on the NX UI thread and expose
+its own MCP transport.

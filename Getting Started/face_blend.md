@@ -113,7 +113,7 @@ pairs. `reverse_start` and `reverse_end` reverse face or plane directions.
 The settings group also accepts `overflow`,
 `isoparameter_oriented`, `propagation_angle` and the
 NX-specific projection flags. The previous argument names remain supported.
-NX2007's face-blend builder exposes propagation past sharp edges. A separate
+The NX face-blend builder exposes propagation past sharp edges. A separate
 Terminate at Sharp Edge switch is not exposed by this wrapper.
 
 Trimming options are `ALL`, `SHORT`, `LONG` and `NONE`. The original

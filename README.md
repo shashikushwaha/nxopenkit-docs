@@ -54,15 +54,16 @@ nx_feature = feature.to_nx
 
 ## Requirements
 
-- Python 3.8 or a Python version compatible with the installed NX release
+- Any Siemens NX version using Python 3.6 or later, subject to package compatibility
+- Python 3.8 or later for the current NXOpenKit package
 - A licensed Siemens NX installation
 - NX Open Python support
 - The `UGII_BASE_DIR` environment variable set to the Siemens NX installation directory
 
-`UGII_BASE_DIR` is typically the NX base directory, for example `C:\Program Files\Siemens\NX2007`.
+`UGII_BASE_DIR` is typically the NX base directory, for example `C:\Program Files\Siemens\NX`.
 
 ```powershell
-$env:UGII_BASE_DIR="C:\Program Files\Siemens\NX2007"
+$env:UGII_BASE_DIR="C:\Program Files\Siemens\NX"
 ```
 
 ## Installation
@@ -191,6 +192,9 @@ python -m sphinx -b html . _build/html
 ---
 
 ## Disclaimer
+
+NXOpenKit does not bypass Siemens NX licensing or provide Siemens licenses. To use NX-dependent functionality, you must have a valid Siemens NX license and any additional NX Open or module entitlements required for your use. You are responsible for complying with the applicable Siemens software license agreement and terms.
+
 
 NXOpenKit is an independent open-source project and is not affiliated with, endorsed by, or maintained by Siemens Digital Industries Software.
 
