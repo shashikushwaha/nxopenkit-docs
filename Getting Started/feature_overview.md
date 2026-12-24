@@ -227,3 +227,141 @@ Continue with the geometry and feature documentation:
 - [Boolean Feature](boolean_feature.md)
 - [Datum Features](datum_features.md)
 - [Point Feature](point_feature.md)
+
+## Fluent feature creation
+
+Every modeling builder supports chaining creation directly to `commit_feature()`.
+The result is a `Feature` wrapper, so naming can follow in the same chain.
+
+```python
+feature = ShellFeature(body, 1, removed_faces=[top]).commit_feature().naming("SHELL")
+feature = BlockFeature.create_by_origin_lengths(origin, 10, 20, 30).commit_feature()
+```
+
+Commit releases the native builder and uses shared rollback handling on failure.
+Use a `with` block when separate configuration steps need scoped cleanup.
+Sketch creation returns a `Sketch` through `commit_sketch()`. File exporters
+use their export commit operation rather than returning a modeling feature.
+
+In tests, `inspect_feature(feature, verify_identity=True)` checks an already
+committed feature. It is a test helper, not a public builder method.
+
+## Automatic feature naming
+
+All modeling feature builders assign a unique name and an `NXOPENKIT_ID`
+UUID when committing a new feature. Examples are `BLOCK_001`, `HOLE_001`,
+`EDGE_BLEND_001` and `DATUM_PLANE_001`. Sketch creation names the associated
+modeling feature. STEP export produces a file and uses its output filename.
+
+Call `Feature.naming(name=None)` after committing. It also works on manually
+created features obtained through `Part.get_features()`.
+
+```python
+feature = builder.commit_feature().naming("BRACKET")
+# Or name an existing feature
+feature = Part.get_features("EXISTING_FEATURE")[0]
+feature.naming("BRACKET_EXISTING")
+# Generate a unique base name from the native feature type
+feature.naming()
+```
+
+Naming includes all output entities. A body output receives `BRACKET_BODY_001`,
+its faces `BRACKET_FACE_001`, and edges `BRACKET_EDGE_001`. Multiple bodies and
+entities receive successive numbers. Direct curve, point, datum and other
+outputs are included, as is geometry belonging to an output sketch. Input
+profiles are not traversed unless NX reports them as outputs.
+
+Existing output names are replaced. Existing `NXOPENKIT_ID` values are preserved
+and missing IDs are generated. Shared topology can be renamed by a later
+feature's naming operation. Names do not guarantee permanent face numbering
+after geometric edits. Entities are deduplicated by tag.
+
+The optional name must be a nonempty string. Names are compared without regard
+to case. Explicit duplicate feature names fail. Generated names skip occupied
+names. Naming requires a feature in the active work part. The method returns
+`self` for chaining. Failure rolls back the naming changes only, leaving the
+previously committed feature intact.
+
+For this unreleased API, builder `naming()`, `prefix`, `name_outputs`, and the
+extrusion constructor's naming arguments have been removed. Use the committed
+feature's method instead. New-feature commits still invoke default naming.
+
+```python
+print(feature.to_nx.GetStringUserAttribute("NXOPENKIT_ID", -1))
+```
+
+## Inspect and edit existing features
+
+The modeling feature classes expose `find()`, `get_properties()`,
+`to_json()`, `get_schema(feature)`, `validate_changes()`,
+`preview_changes()` and `update_properties()`. ExtrudeFeature has its
+dedicated property groups and uses `get_schema()` without an argument.
+Other feature types, including shell, draft, mirror, split, thicken, cone, rib, swept, tube, thread, offset surface, sew, extract geometry and through curves, expose their native feature-owned numerical expressions
+and supported builder settings through a common JSON representation.
+
+```python
+from nxopenkit import BlockFeature
+
+feature = BlockFeature.find(name="BLOCK_001")
+snapshot = BlockFeature.get_properties(feature)
+schema = BlockFeature.get_schema(feature)
+print(snapshot["properties"]["expressions"])
+```
+
+Each expression contains its NX name (dictionary key), description, formula,
+evaluated value, unit, editability and feature usage. Use the actual
+expression name obtained from inspection. For example, if the inspected
+length expression is named `p17`:
+
+```python
+changes = {"expressions": {"p17": 50}}
+BlockFeature.validate_changes(feature, changes)
+BlockFeature.preview_changes(feature, changes)
+feature = BlockFeature.update_properties(feature, changes)
+```
+
+Numbers use the expression's units. NX formula strings are accepted.
+Replacing a nonnumeric formula or modifying an expression shared by several
+features requires `replace_formulas=True`. Review the downstream effect
+before enabling it. Read-only inputs cannot be patched.
+
+The `settings` group contains the builder's supported scalar and Boolean
+options. Its returned keys are the available inputs for that feature.
+For example, a chamfer patch may contain `{"settings": {"tolerance": 0.01}}`.
+Point features additionally expose a three-coordinate `settings.position`
+input. Editing it replaces the point feature's position reference with a
+fixed point. Sketch driving dimension expressions are included when NX
+exposes them. Reference replacement, other selectors, topology, feature modes,
+new sketch geometry and new constraints require dedicated operations. Some features have no editable
+numerical expression or supported setting. STEP export is a file operation
+and has no existing modeling feature to edit.
+
+The shared editor stages the patch and commits it in place under one undo
+mark. Preview temporarily applies and rolls back the patch. NX may reject
+an otherwise valid JSON patch because of geometric constraints.
+
+### Agent tools
+
+Use `inspect_feature`, `feature_schema`, `validate_feature`,
+`preview_feature`, `edit_feature` and `undo_operation` through
+`nxopenkit.agent.call_tool`. The tools resolve the feature by name, UUID,
+tag or a single selected modeling feature. The full snapshot is required
+for validation, preview and edit.
+
+```python
+from nxopenkit.agent import call_tool
+
+inspection = call_tool("inspect_feature", name="BLOCK_001")
+snapshot = inspection["result"]
+schema = call_tool("feature_schema", name="BLOCK_001")
+changes = {"expressions": {"p17": 50}}  # Use the inspected expression name.
+preview = call_tool("preview_feature", snapshot=snapshot, changes=changes)
+if preview["ok"]:
+    result = call_tool("edit_feature", snapshot=snapshot, changes=changes)
+    if result["ok"]:
+        undo_token = result["result"]["undo_token"]
+```
+
+Run the tools inside the active NX session. Register them with your MCP
+host for agent access. A stale work part or feature snapshot must be
+inspected again before an edit.

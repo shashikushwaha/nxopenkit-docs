@@ -15,3 +15,27 @@ Use `create_by_connected_curves(curve)` or
 `create_by_tangent_curves()` and `create_by_tangent_edges()` factories
 select tangent chains. `advance_curve_fit()` configures fitting before
 commit. The active NX builder is available through `nx_builder`.
+
+
+## Feature naming
+
+A newly committed feature receives an available name such as `COMPOSITE_CURVE_001`
+and a persistent UUID stored in its `NXOPENKIT_ID` string attribute.
+
+Call `naming()` on the committed `Feature` to name it and all its output entities.
+
+```python
+feature = builder.commit_feature().naming("PROFILE_CHAIN")
+print(feature.name)
+```
+
+Associated bodies, faces, edges and other outputs receive names based on the
+feature name. Existing names are replaced and existing IDs are preserved.
+Duplicate feature names fail without removing the committed feature.
+
+See [automatic feature naming](feature_overview.md#automatic-feature-naming)
+for available naming options.
+
+## Existing feature inspection and editing
+
+Use the shared [feature inspection and editing API](feature_overview.md#inspect-and-edit-existing-features) to read the existing feature's expressions and supported settings as JSON, validate a partial patch, preview and commit changes. Use the inspected expression names and schema to determine which values are editable.

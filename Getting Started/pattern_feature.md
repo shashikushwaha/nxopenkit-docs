@@ -74,3 +74,27 @@ Pass a sequence of connected curve or edge wrappers as the path. Pitch is
 arc length in part units and may be an NX expression string. Count includes
 the seed. The default path option is `RIGID`. NX also offers `OFFSET` and
 `TRANSLATE`, whose validity depends on the path and seed geometry.
+
+
+## Feature naming
+
+A newly committed feature receives an available name such as `PATTERN_001`
+and a persistent UUID stored in its `NXOPENKIT_ID` string attribute.
+
+Call `naming()` on the committed `Feature` to name it and all its output entities.
+
+```python
+feature = builder.commit_feature().naming("HOLE_PATTERN")
+print(feature.name)
+```
+
+Associated bodies, faces, edges and other outputs receive names based on the
+feature name. Existing names are replaced and existing IDs are preserved.
+Duplicate feature names fail without removing the committed feature.
+
+See [automatic feature naming](feature_overview.md#automatic-feature-naming)
+for available naming options.
+
+## Existing feature inspection and editing
+
+Use the shared [feature inspection and editing API](feature_overview.md#inspect-and-edit-existing-features) to read the existing feature's expressions and supported settings as JSON, validate a partial patch, preview and commit changes. Use the inspected expression names and schema to determine which values are editable.

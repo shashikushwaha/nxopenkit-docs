@@ -162,3 +162,27 @@ sequences of `Edge` or `Curve` wrappers. Plane limits use
 `commit_feature()` returns a `Feature` wrapper and releases the builder.
 The context manager also releases an uncommitted builder. NX determines
 whether the selected geometry and option combination can be blended.
+
+
+## Feature naming
+
+A newly committed feature receives an available name such as `FACE_BLEND_001`
+and a persistent UUID stored in its `NXOPENKIT_ID` string attribute.
+
+Call `naming()` on the committed `Feature` to name it and all its output entities.
+
+```python
+feature = builder.commit_feature().naming("TRANSITION_BLEND")
+print(feature.name)
+```
+
+Associated bodies, faces, edges and other outputs receive names based on the
+feature name. Existing names are replaced and existing IDs are preserved.
+Duplicate feature names fail without removing the committed feature.
+
+See [automatic feature naming](feature_overview.md#automatic-feature-naming)
+for available naming options.
+
+## Existing feature inspection and editing
+
+Use the shared [feature inspection and editing API](feature_overview.md#inspect-and-edit-existing-features) to read the existing feature's expressions and supported settings as JSON, validate a partial patch, preview and commit changes. Use the inspected expression names and schema to determine which values are editable.

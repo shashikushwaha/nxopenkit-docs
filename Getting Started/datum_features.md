@@ -291,3 +291,22 @@ nx_csys_builder = csys.nx_builder
 - [Point Feature](point_feature.md)
 - [Creating Geometry](creating_geometry.md)
 - [Feature Overview](feature_overview.md)
+
+
+## Feature naming
+
+New datum features receive names such as `DATUM_PLANE_001`,
+`DATUM_AXIS_001` or `DATUM_CSYS_001` and a persistent UUID on the
+modeling feature. To name the committed feature and its datum outputs:
+
+```python
+feature = builder.commit_feature().naming("MOUNTING_REFERENCE")
+print(feature.name)
+```
+
+See [automatic feature naming](feature_overview.md#automatic-feature-naming)
+for automatic names and duplicate-name handling.
+
+## Existing feature inspection and editing
+
+Use the shared [feature inspection and editing API](feature_overview.md#inspect-and-edit-existing-features) to read the existing feature's expressions and supported settings as JSON, validate a partial patch, preview and commit changes. Use the inspected expression names and schema to determine which values are editable.
