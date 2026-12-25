@@ -8,7 +8,7 @@ NXOpenKit supports Siemens NX installations with a compatible NX Open Python env
 
 
 - Python 3.8 or later
-- Any Siemens NX version using Python 3.6 or later, provided its Python interpreter also meets the package minimum
+- A Siemens NX installation with a matching NX Open Python environment
 - A valid Siemens NX installation
 
 ## Configure the UGII_BASE_DIR Environment Variable
@@ -17,7 +17,7 @@ Before installing NXOpenKit, set the `UGII_BASE_DIR` environment variable to you
 
 ### Windows
 
-```cmd
+```text
 set UGII_BASE_DIR=C:\Program Files\Siemens\NXXXXX
 ```
 

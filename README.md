@@ -54,7 +54,7 @@ nx_feature = feature.to_nx
 
 ## Requirements
 
-- Any Siemens NX version using Python 3.6 or later, subject to package compatibility
+- A Siemens NX installation with a matching NX Open Python environment
 - Python 3.8 or later for the current NXOpenKit package
 - A licensed Siemens NX installation
 - NX Open Python support

@@ -111,6 +111,10 @@ from nxopenkit import Part
 Part.save()
 ```
 
+`save()` saves the active work part and its components in place. The part remains
+open. NX save errors are raised as `ValueError`; a missing work part raises
+`RuntimeError`. Use `save_as()` to write to a different path.
+
 ### Save As
 
 ```python
@@ -119,7 +123,16 @@ from nxopenkit import Part
 Part.save_as(r"C:\Models\block_copy.prt")
 ```
 
-`save_as()` defaults to replacing an existing file with the same path. Pass `deleteExistingFile=False` to disable replacement.
+`save_as()` defaults to replacing an existing file. The existing destination is
+temporarily moved to a backup in the same directory and restored if NX reports a
+failure. If restoration fails, the exception identifies the backup path.
+Pass `deleteExistingFile=False` to raise `FileExistsError` when the destination exists.
+
+### Save and Close
+
+Use `Part.save_and_close()` to request that NX save and close the work part.
+The historical `Part.save_close()` saves without closing. `Part.save()` also
+leaves the part open.
 
 ### Close All Parts
 

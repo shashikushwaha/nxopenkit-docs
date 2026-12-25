@@ -38,7 +38,8 @@ source_suffix = {
 
 
 templates_path = ['_templates']
-exclude_patterns = []
+exclude_patterns = ["doxygen/**", "_build/**"]
+myst_heading_anchors = 4
 
 # graphviz_dot = r"C:\Program Files\Graphviz\bin\dot.exe"
 # graphviz_output_format = "svg"
@@ -77,7 +78,7 @@ DOXYGEN_HTML = DOCS_DIR / "_build" / "api" / "html"
 
 def build_doxygen(app):
     """Generate the Doxygen API documentation before the Sphinx HTML build."""
-    if app.builder.name != "html":
+    if app.builder.name != "html" or os.environ.get("NXOPENKIT_SKIP_DOXYGEN") == "1":
         return
     subprocess.run(["doxygen", "Doxyfile"], cwd=DOXYGEN_DIR, check=True)
 

@@ -99,7 +99,7 @@ If you encounter any issues or have suggestions for improvements, please create 
 
 ## Documentation
 
-Browse the [Doxygen API Reference](api/html/index.html).
+Browse the [Doxygen API Reference](doxygen-api.md).
 
 ```{toctree}
 :maxdepth: 2
@@ -132,6 +132,7 @@ Getting Started/offset_surface_feature
 Getting Started/sew_feature
 Getting Started/extract_geometry_feature
 Getting Started/through_curves_feature
+Getting Started/spline_feature
 Getting Started/offset_face_feature
 Getting Started/move_face_feature
 Getting Started/replace_face_feature
@@ -157,6 +158,8 @@ Getting Started/edge_blend
 Getting Started/face_blend
 Getting Started/face
 Getting Started/body
+Getting Started/component
+Getting Started/wave_assembly_features
 Getting Started/geometry_inspection
 Getting Started/chamfer_feature
 Getting Started/pattern_feature
@@ -190,5 +193,3 @@ license
 NXOpenKit does not bypass Siemens NX licensing. NX-dependent functionality requires a valid Siemens NX license and any applicable NX Open or module entitlements. Users must comply with the applicable Siemens software license agreement and terms.
 
 NXOpenKit is distributed under the MIT License. See the [MIT License](license.md) for details.
-
----

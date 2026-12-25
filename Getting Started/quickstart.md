@@ -155,13 +155,13 @@ block_feat = BlockFeature.create_by_origin_lengths(
 
 To use NXOpenKit and NX Open from Jupyter Notebook on Windows, set `PYTHONPATH` before starting Jupyter:
 
-```cmd
+```text
 set PYTHONPATH=%UGII_BASE_DIR%\NXBIN\python;%PYTHONPATH%
 ```
 
 Install Jupyter and launch it from the same command prompt:
 
-```cmd
+```text
 python -m pip install jupyter
 python -m jupyter notebook
 ```

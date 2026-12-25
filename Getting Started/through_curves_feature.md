@@ -20,13 +20,32 @@ strings where applicable. NX validates the geometric feasibility during commit.
 
 ```python
 feature = (
-    ThroughCurvesFeature.create_by_sections(sections).settings(preserve_shape=True)
+    ThroughCurvesFeature.create_by_sections(sections, solid=True).settings(preserve_shape=True)
     .commit_feature()
 )
 ```
 
 Settings return the builder for chaining. Tolerances use NX modeling units.
+Omitting `solid` preserves the current output type. Pass `solid=False` to switch
+to a sheet or `solid=True` to request a solid.
 See the settings method docstring for supported options and defaults.
+
+## Alignment and patch matching
+
+Use `alignment` with a `ThroughCurvesFeature.Alignment` value, such as
+`PARAMETER`, `ARC_LENGTH`, `SPLINE_POINTS` or `SPINE_CURVE`.
+For spine alignment provide `alignment_curve` as a curve list. A
+`Direction` wrapper can be supplied as `alignment_direction` for modes that
+use a direction.
+
+Set `patch` to `Patch.SINGLE`, `Patch.MULTIPLE` or `Patch.MATCH_STRING`.
+`patch_solution` and `patch_surface_file` expose NX's patch solution flag and
+surrounding patch filename. NX determines which combinations are valid.
+`construction` accepts a `Construction` value. For simple construction,
+`section_template` supplies the template curves. `flow` accepts a `Flow` value.
+Omitted optional controls retain their current NX values.
+
+See [Studio splines](spline_feature.md) for a four-section control-pole example.
 
 ## Naming and editing
 
