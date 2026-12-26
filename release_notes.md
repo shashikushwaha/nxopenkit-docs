@@ -10,21 +10,42 @@
 - Export STEP files using AP203, AP214 and AP242 with grouped export options.
 - Inspect body mass properties, faces, curves, edges, points and datum geometry through Python wrappers.
 - Read the NX UI selection and use agent tool functions to preview, apply and undo selected-edge blends.
+- Create assembly occurrences with `AssembleFeature`, inspect component hierarchies
+  with `Component`, and create assembly cuts.
+- Create WAVE links and studio splines from control poles or through points.
+- Add modeling builders for additional curve, surface, body and face operations,
+  including bridge curves, draft, rib, shell, sew, swept, thicken, thread and tube.
+- Inspect and edit supported existing features through shared property and
+  expression APIs. Feature naming also covers output entities.
 
 ### Improvements and fixes
 
 - Improve builder cleanup and undo handling after failed operations.
 - Correct connected-curve seed handling and zero-vector angle errors.
-- Add standalone regression tests and a manually triggered NX integration workflow.
+- Roll back uncommitted builder configuration on cancellation or failure.
+- Preserve existing destination files when Save As fails. Add `Part.save()`
+  and `Part.save_and_close()` while retaining historical `Part.save_close()` behavior.
+- Preserve the loft output type when `settings()` omits `solid`. Support
+  alignment, patch, construction, flow and shape controls.
+- Validate spline parameter counts and nonperiodic knot counts, and reject
+  boolean coordinates in `Point3d` and `Vector3d`.
+- Add standalone regression tests and NX integration tests for assembly,
+  WAVE, splines and lofts.
 - Build platform-specific wheels in an isolated staging directory.
 
 ### Compatibility
 
 The package targets Python 3.8 and later. Native wheels must match the
 Python ABI and operating system used by NX. NX integration and native
-wheel builds require verification in a configured NX environment. Any NX
-version using Python 3.6 or later can be considered, subject to the package's
-Python 3.8 minimum and availability of a matching wheel.
+wheel builds require a matching environment. A Windows CPython 3.8 wheel
+was built successfully during verification. NX integration tests require a
+licensed NX session and remain to be verified in that environment. NXOpenKit
+does not supply or bypass Siemens licenses. Use requires valid Siemens
+entitlements and compliance with Siemens terms.
+
+For MCP use, ensure the NX journal loads the intended NXOpenKit build and
+restart the journal and MCP server after upgrading. A matching version number
+alone does not establish that the running session has the latest exports.
 
 The agent functions require an NX UI host and an adapter for the agent
 transport. Preview results are temporary.

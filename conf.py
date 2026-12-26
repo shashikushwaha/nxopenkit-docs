@@ -94,8 +94,24 @@ def copy_doxygen_to_sphinx(app, exception):
     shutil.copytree(DOXYGEN_HTML, destination)
 
 
+def track_sidebar_changes(app, env, added, changed, removed):
+    """Detect changes to the root navigation during incremental builds."""
+    navigation_pages = {"index"} | set(env.toctree_includes.get("index", []))
+    app._nxopenkit_sidebar_changed = bool(navigation_pages & (added | changed | removed))
+    return []
+
+
+def rewrite_sidebar_pages(app, env):
+    """Refresh every page when the shared navigation changes."""
+    if getattr(app, "_nxopenkit_sidebar_changed", False):
+        return sorted(env.found_docs)
+    return []
+
+
 def setup(app):
     app.connect("builder-inited", build_doxygen)
+    app.connect("env-get-outdated", track_sidebar_changes)
+    app.connect("env-updated", rewrite_sidebar_pages)
     app.connect("build-finished", copy_doxygen_to_sphinx)
 
 copybutton_prompt_text = r">>> |\\$ "
