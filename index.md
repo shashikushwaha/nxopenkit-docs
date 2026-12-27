@@ -141,6 +141,7 @@ Getting Started/face
 Getting Started/geometry_inspection
 Getting Started/hole
 Getting Started/measurement
+Getting Started/model_definition
 Getting Started/mirror_body_feature
 Getting Started/mirror_feature
 Getting Started/move_face_feature

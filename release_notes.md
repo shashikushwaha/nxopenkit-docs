@@ -1,5 +1,17 @@
 # Release notes
 
+## 1.3.0
+
+- Add JSON model creation, validation, replay and parameter updates.
+- Add part-wide naming, persistent entity lookup and feature history inspection.
+- Add semantic topology selection, curved profile validation and geometry verification.
+- Add assembly constraints, view fitting and PNG capture.
+- Add MCP tools for model operations, bulk naming, structured creation responses,
+  transaction references and bridge restart.
+
+Native NX integration requires verification in a licensed NX session. JSON replay
+supports the feature types documented in the model definition guide.
+
 ## 1.2.0
 
 ### Features
