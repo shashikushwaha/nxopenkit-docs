@@ -52,7 +52,18 @@ cylinder = CylinderFeature.create_by_arc_height(
 feature = cylinder.commit_feature()
 ```
 
-Height and diameter values must be positive. `CylinderFeature` validates height and diameter when the axis/diameter/height form is used.
+Height and diameter accept positive finite values in part units or nonempty NX
+formulas. Numeric strings follow the same bounds as numbers. Booleans, empty
+strings and non-finite values are rejected before creating the cylinder. NX
+evaluates formulas. For example, if the part defines a length named `width`,
+the following cylinder stays linked to that expression.
+
+```python
+with CylinderFeature.create_by_axis_diameter_height(
+    origin, axis, diameter="width / 2", height="width"
+) as cylinder:
+    feature = cylinder.commit_feature()
+```
 
 ## Parent Associativity
 

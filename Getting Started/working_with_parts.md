@@ -4,6 +4,25 @@
 
 The `Part` class is the primary entry point for working with NX part files. It provides methods for opening, saving, querying, and accessing geometry within a part.
 
+## Scope operations to a work part
+
+Builders normally use the active NX session and work part. To reuse one
+context across a group of calls, capture it after opening the part.
+
+```python
+from nxopenkit import NXContext, Part, Session
+
+context = NXContext.current()
+with Session.use_context(context):
+    bodies = Part.get_bodies()
+    edges = Part.get_edges()
+```
+
+The scope restores the previous override on exit, including after an
+exception. It does not open or switch parts. If the work part changes, the
+next work-part lookup raises `RuntimeError`. Capture a new context after the
+switch. Existing `Session.use_session(session)` calls remain supported.
+
 ## Name Filtering
 
 Most object query methods accept an optional name parameter. NXOpenKit uses wildcard pattern matching to filter objects by name.

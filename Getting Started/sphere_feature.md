@@ -15,7 +15,9 @@ from nxopenkit import SphereFeature
 
 ## Create by Center Point and Diameter
 
-Use `create_by_center_point_diameter()` to create a sphere from its center and diameter:
+Use `create_by_center_point_diameter()` to create a sphere from its center and
+diameter. Supply a positive finite diameter in part units or a nonempty NX
+formula. Numeric strings follow the same bounds as numbers.
 
 ```python
 from nxopenkit import Point, SphereFeature

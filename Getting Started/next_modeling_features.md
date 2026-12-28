@@ -26,7 +26,7 @@ Import feature classes from `nxopenkit`. Each factory returns a builder. Chain o
 | `ReplaceBlendFeature.create_by_faces(faces, radius)` | Blend faces; `settings(inherit_radius=False, shape_match=False)`. |
 | `MoveBodyFeature.create_by_direction(bodies, origin, vector, distance)` | Bodies, Point3d origin, Vector3d direction and distance. |
 | `CopyFaceFeature.create_by_direction(faces, origin, vector, distance)` | Faces and translation; `paste(body)` selects a destination body. |
-| `DeleteBodyFeature.create_by_bodies(bodies)` | Removes selected bodies on commit. `settings(patch_solution=False)` controls the NX patch option. |
+| `DeleteBodyFeature.create_by_bodies(bodies)` | Removes selected bodies on commit. `settings(patch_solution=False)` controls the NX patch option. Read it with `DeleteBodyFeature.get_properties(feature)["properties"]["settings"]["patch_solution"]`. |
 
 ## Example
 

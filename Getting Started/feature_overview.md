@@ -8,8 +8,8 @@ Feature creation follows this workflow:
 
 1. Create a feature with a `create_*` class method or constructor.
 2. Configure optional groups, such as settings, limits, Boolean operations, or offsets.
-3. Commit the feature with `commit_feature()`.
-4. Optionally access the underlying NXOpen builder through `nx_builder`.
+3. Optionally access the active NXOpen builder through `nx_builder`.
+4. Commit the feature with `commit_feature()`.
 
 ## Feature Workflow
 
@@ -159,7 +159,9 @@ feature = (
 
 ## Accessing the NXOpen Builder
 
-Every NXOpenKit feature wrapper exposes an `nx_builder` property that returns the underlying NXOpen builder:
+Use `nx_builder` while configuring a feature. After commit, cancellation or
+rollback, accessing it raises `RuntimeError`. Discard any native reference when
+the builder closes. Use the committed feature's `to_nx` for subsequent queries.
 
 ```python
 revolve = RevolveFeature.create_revolve(
@@ -294,8 +296,10 @@ print(feature.to_nx.GetStringUserAttribute("NXOPENKIT_ID", -1))
 
 The modeling feature classes expose `find()`, `get_properties()`,
 `to_json()`, `get_schema(feature)`, `validate_changes()`,
-`preview_changes()` and `update_properties()`. ExtrudeFeature has its
-dedicated property groups and uses `get_schema()` without an argument.
+`preview_changes()` and `update_properties()` for supported feature types.
+`ExtrudeFeature.get_schema()` and `ExtrudeFeature.get_schema(feature)` return
+the same schema for extrude-specific property groups. `ReplaceFeature` performs
+an operation on existing features and has no independent inspector or editor.
 Other feature types, including shell, draft, mirror, split, thicken, cone, rib, swept, tube, thread, offset surface, sew, extract geometry and through curves, expose their native feature-owned numerical expressions
 and supported builder settings through a common JSON representation.
 
@@ -339,6 +343,20 @@ and has no existing modeling feature to edit.
 The shared editor stages the patch and commits it in place under one undo
 mark. Preview temporarily applies and rolls back the patch. NX may reject
 an otherwise valid JSON patch because of geometric constraints.
+
+For multiple changes in one undo step, open an editor and commit once.
+The generic editor copies staged values, including point coordinates.
+Changing the original list later leaves the staged position unchanged.
+
+```python
+with BlockFeature.edit(feature) as editor:
+    editor.apply_changes({"settings": {"associate_origin": True}})
+    editor.apply_changes({"expressions": {"p17": 55}})
+    updated = editor.commit_feature()
+```
+
+Use the actual editable expression name from the snapshot in place of
+`p17`. Leaving the scope without committing discards the edit.
 
 ### Agent tools
 

@@ -59,7 +59,9 @@ revolve = RevolveFeature.create_revolve(
 
 ## Start and End Angles
 
-Angles default to `0` and `360` degrees. Values may be numbers or strings containing NX expressions:
+Angles default to `0` and `360` degrees. Supply finite numbers or nonempty NX
+expressions. The builder rejects booleans and non-finite numeric strings before
+creating the axis.
 
 ```python
 revolve = RevolveFeature.create_revolve(

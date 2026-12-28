@@ -4,6 +4,23 @@ A `Sketch` is returned by `SketchFeature.commit_sketch()`. See
 [Sketch feature](sketch_feature.md) for creating sketches on coordinate systems,
 planes, datum planes and faces.
 
+## Grouped sketch methods
+
+Direct and grouped methods operate on the same sketch. Existing scripts can
+continue to call methods directly. Use the grouped forms to browse related
+operations in an editor.
+
+| Direct method | Grouped equivalent |
+| --- | --- |
+| `sketch.create_line(a, b)` | `sketch.geometry.create_line(a, b)` |
+| `sketch.constrain_horizontal(line)` | `sketch.constraints.constrain_horizontal(line)` |
+| `sketch.dimension_length(line, label, 25)` | `sketch.dimensions.dimension_length(line, label, 25)` |
+| `sketch.get_profile_area(lines)` | `sketch.profiles.get_profile_area(lines)` |
+| `sketch.trim(curves, boundaries)` | `sketch.operations.trim(curves, boundaries)` |
+
+Activate the sketch before editing. The grouped methods use the same
+coordinates, units and update rules as the direct methods.
+
 ## Activate and map points
 
 ```python

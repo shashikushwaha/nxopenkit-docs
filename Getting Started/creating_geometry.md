@@ -6,6 +6,29 @@ NXOpenKit provides a set of geometry classes that simplify the creation and mani
 
 These objects are commonly used when creating features, datums, coordinate systems, and other modeling operations.
 
+## Coordinate calculations without NX
+
+`Point3d`, `Vector3d` and `Matrix3X3` support Python calculations without a
+running NX session or installed NXOpen bindings. Importing the package can
+warn about unavailable NX features. Native point and vector conversion with
+`to_nx` requires NXOpen.
+
+```python
+from nxopenkit.maths import Point3d, Vector3d
+
+start = Point3d(0, 0, 2)
+end = start.with_coordinates(x=3, y=4)
+assert start.distance_to(end) == 5
+assert start.to_tuple() == (0, 0, 2)
+direction = Vector3d(3, 4, 0).normalize()
+```
+
+`with_coordinates()` returns a new point or vector, keeping omitted values.
+You can still assign individual components. Coordinates and matrix entries
+must be finite numbers. Booleans raise `TypeError` and non-finite values
+raise `ValueError`. After editing a matrix, read `to_nx` again to get the
+updated native matrix.
+
 ## Working with NXOpen Objects
 
 NXOpenKit geometry classes are lightweight wrappers around NXOpen objects. Every wrapper exposes a `to_nx` property that returns the underlying NXOpen object.
