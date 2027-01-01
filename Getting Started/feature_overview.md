@@ -13,6 +13,12 @@ Feature creation follows this workflow:
 
 ## Feature Workflow
 
+The examples assume an active NX work part, applicable Siemens entitlements
+and input geometry selected in that part. Lengths use work-part units and
+angles use degrees. Modeling and fitting tolerances default to 0.001.
+Use `tolerances()` where available to override them. The shared chaining
+tolerance is 95% of the distance tolerance.
+
 Configuration methods return the feature object, supporting both direct and chained calls:
 
 ```python
@@ -63,6 +69,21 @@ Each feature class represents a specific NX feature type:
 - [`DatumAxisFeature`](datum_features.md)
 - [`DatumCsysFeature`](datum_features.md)
 - [`PointFeature`](point_feature.md)
+- [`BlendCornerFeature`](blend_corner_feature.md)
+- [`CoaxialFeature`](coaxial_feature.md)
+- [`ContourRibFeature`](contour_rib_feature.md)
+- [`CoplanarFeature`](coplanar_feature.md)
+- [`DivideCurveFeature`](divide_curve_feature.md)
+- [`MatchEdgeFeature`](match_edge_feature.md)
+- [`MoveObjectFeature`](move_object_feature.md)
+- [`OffsetCurveInFaceFeature`](offset_curve_in_face_feature.md)
+- [`PatternFaceFeature`](pattern_face_feature.md)
+- [`PatternGeometryFeature`](pattern_geometry_feature.md)
+- [`ResizePatternFeature`](resize_pattern_feature.md)
+- [`SectionSurfaceFeature`](section_surface_feature.md)
+- [`SketchOnPathFeature`](sketch_on_path_feature.md)
+- [`StyledBlendFeature`](styled_blend_feature.md)
+- [`VariableOffsetSurfaceFeature`](variable_offset_surface_feature.md)
 
 Use the documented `create_*` class method when available. Constructor parameters and configuration methods vary by feature class.
 
@@ -232,7 +253,8 @@ Continue with the geometry and feature documentation:
 
 ## Fluent feature creation
 
-Every modeling builder supports chaining creation directly to `commit_feature()`.
+For associative modeling features, chain the factory and configuration
+methods directly to `commit_feature()`.
 The result is a `Feature` wrapper, so naming can follow in the same chain.
 
 ```python
@@ -242,7 +264,10 @@ feature = BlockFeature.create_by_origin_lengths(origin, 10, 20, 30).commit_featu
 
 Commit releases the native builder and uses shared rollback handling on failure.
 Use a `with` block when separate configuration steps need scoped cleanup.
-Sketch creation returns a `Sketch` through `commit_sketch()`. File exporters
+Access `nx_builder` only while the builder is active. Access after closure
+raises `RuntimeError`. [Sketch on Path](sketch_on_path_feature.md) returns a
+`Sketch` through `commit_sketch()`. [Divide Curve](divide_curve_feature.md)
+returns native output objects through `commit_curves()`. File exporters
 use their export commit operation rather than returning a modeling feature.
 
 In tests, `inspect_feature(feature, verify_identity=True)` checks an already
@@ -293,6 +318,10 @@ print(feature.to_nx.GetStringUserAttribute("NXOPENKIT_ID", -1))
 ```
 
 ## Inspect and edit existing features
+
+A feature snapshot includes expressions, dependencies, outputs and supported
+scalar settings. Changes to geometry selections or creation modes may
+require the feature-specific controls or the native builder.
 
 The modeling feature classes expose `find()`, `get_properties()`,
 `to_json()`, `get_schema(feature)`, `validate_changes()`,

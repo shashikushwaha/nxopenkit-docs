@@ -13,8 +13,20 @@ with CompositeCurveFeature.create_by_curves([line1, line2]) as builder:
 Use `create_by_connected_curves(curve)` or
 `create_by_connected_edges(edge)` to select connected geometry. The
 `create_by_tangent_curves()` and `create_by_tangent_edges()` factories
-select tangent chains. `advance_curve_fit()` configures fitting before
-commit. The active NX builder is available through `nx_builder`.
+select tangent chains. Use the shared fitting options before commit.
+
+```python
+from nxopenkit import AdvancedCurveFit
+
+builder.advanced_curve_fit(AdvancedCurveFit(
+    method=AdvancedCurveFit.Method.DEGREE_AND_TOLERANCE,
+    tolerance=0.001,
+    degree=3,
+))
+```
+
+The legacy `advance_curve_fit()` call remains available. The active NX
+builder is available through `nx_builder`.
 
 
 ## Feature naming
